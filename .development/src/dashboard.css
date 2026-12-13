@@ -1265,10 +1265,6 @@ button:disabled {
   overflow-wrap: anywhere;
   padding: 6px 0;
 }
-#tasks {
-  max-height: 280px;
-  overflow: auto;
-}
 #tasks label {
   padding: 6px 0;
 }
@@ -1295,10 +1291,6 @@ button:disabled {
 #tree details button:hover {
   background: var(--face);
 }
-#tree details {
-  max-height: 245px;
-  overflow: auto;
-}
 #quick input {
   flex: 1 1 0;
   cursor: text;
@@ -1316,13 +1308,34 @@ button:disabled {
 #openDay[hidden] {
   display: none;
 }
-.atlas {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
-}
-.atlas * {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+/* Preserve the hit area without drawing a full-width track. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(main, nav, aside, .entries)::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  :is(main, nav, aside, .entries)::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  :is(main, nav, aside, .entries) {
+    --atlas-thumb: transparent;
+  }
+  :is(main, nav, aside, .entries):is(
+    :hover,
+    :focus-visible,
+    :has(:focus-visible)
+  ) {
+    --atlas-thumb: var(--scrollbar-thumb-bg, var(--line));
+  }
+  :is(main, nav, aside, .entries)::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background-clip: padding-box;
+    background-color: var(--atlas-thumb);
+  }
+  :is(main, nav, aside, .entries)::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-active-thumb-bg, var(--soft));
+  }
 }
 @container (max-width:460px) {
   .actions {
