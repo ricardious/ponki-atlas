@@ -2,6 +2,7 @@
   box-sizing: border-box;
 }
 .atlas {
+  --nav-width: 232px;
   --bg: #08090c;
   --nav: #030406;
   --fg: #f4f5f7;
@@ -47,7 +48,7 @@ summary:hover {
 nav {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 226px;
+  width: var(--nav-width);
   padding: 24px 16px;
   background: var(--nav);
   color: var(--soft);
@@ -93,7 +94,7 @@ summary::-webkit-details-marker {
   color: var(--red);
 }
 main {
-  margin-left: 226px;
+  margin-left: var(--nav-width);
 }
 header {
   display: flex;
@@ -541,11 +542,7 @@ label:hover input {
   gap: 8px;
 }
 nav {
-  width: 232px;
   padding: 18px 15px;
-}
-main {
-  margin-left: 232px;
 }
 nav strong {
   margin-bottom: 22px;
@@ -711,6 +708,9 @@ nav small {
   .desk,
   aside {
     display: contents;
+  }
+  main:has(.layout) header {
+    padding-inline: max(5%, (100% - 620px) / 2);
   }
   article:has(.layout) {
     display: flex;
@@ -1348,6 +1348,7 @@ nav button.active {
 main {
   height: 100%;
   overflow: auto;
+  scrollbar-gutter: stable both-edges;
 }
 nav {
   overscroll-behavior: contain;
