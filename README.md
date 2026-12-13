@@ -1,13 +1,13 @@
 # Ponki Atlas
 
-Bóveda de Obsidian para organizar proyectos, recursos, apuntes y sesiones de estudio. Incluye el tema Crimson y el plugin Atlas ya compilado. Solo necesitas Node si quieres desarrollar el plugin.
+Bóveda de Obsidian para organizar proyectos, recursos, apuntes y sesiones de estudio. Incluye el tema Ponki Atlas y el plugin Atlas ya compilado. Solo necesitas Node si quieres desarrollar el plugin.
 
 ## Abrir en una PC nueva
 
-Con GitHub CLI autenticado en una cuenta con acceso al repositorio privado, ejecuta el siguiente comando.
+Clona la bóveda con Git. No necesitas una cuenta de GitHub.
 
 ```bash
-gh repo clone ricardious/ponki-atlas "$HOME/ponki-atlas"
+git clone https://github.com/ricardious/ponki-atlas.git "$HOME/ponki-atlas"
 ```
 
 1. En Obsidian 1.10 o posterior elige **Abrir carpeta como bóveda** y selecciona `ponki-atlas`. La raíz del repositorio es la bóveda.
