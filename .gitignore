@@ -1,0 +1,50 @@
+# Ship only the distribution. New personal files stay local by default.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/.development/
+!/.obsidian/
+!/0[0-6] */
+!/Universidad/
+!/Atlas/
+/0[0-6] */*
+/Universidad/*
+!/0[0-5] */.gitkeep
+!/Universidad/.gitkeep
+!/06 Templates/Daily.md
+!/06 Templates/Project.md
+!/06 Templates/Resource.md
+/Atlas/*
+!/Atlas/Inicio.md
+!/Atlas/Projects.base
+!/Atlas/Resources.base
+
+/.obsidian/*
+!/.obsidian/appearance.json
+!/.obsidian/daily-notes.json
+!/.obsidian/templates.json
+!/.obsidian/community-plugins.json
+!/.obsidian/plugins/
+!/.obsidian/themes/
+/.obsidian/plugins/*
+!/.obsidian/plugins/ponki-atlas/
+/.obsidian/plugins/ponki-atlas/*
+!/.obsidian/plugins/ponki-atlas/main.js
+!/.obsidian/plugins/ponki-atlas/styles.css
+!/.obsidian/plugins/ponki-atlas/manifest.json
+!/.obsidian/plugins/ponki-atlas/NOTICE.txt
+/.obsidian/themes/*
+!/.obsidian/themes/Ponki Atlas/
+/.obsidian/themes/Ponki Atlas/*
+!/.obsidian/themes/Ponki Atlas/manifest.json
+!/.obsidian/themes/Ponki Atlas/theme.css
+
+node_modules/
+dist/
+.env*
+*.zip
+*.log
+*.pem
+*.key
+.DS_Store

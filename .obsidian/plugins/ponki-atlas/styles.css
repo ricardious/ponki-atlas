@@ -1,0 +1,10 @@
+.workspace-leaf-content[data-type="ponki-atlas"] .view-content {
+  padding: 0;
+  overflow: hidden;
+}
+.ponki-atlas-host {
+  height: 100%;
+  width: 100%;
+  container-type: inline-size;
+  position: relative;
+}

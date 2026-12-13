@@ -1,0 +1,37 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - '!file.path.contains("/Propuestas/")'
+    - or:
+        - 'file.inFolder("01 Projects")'
+properties:
+  file.name:
+    displayName: Nombre
+  file.mtime:
+    displayName: Actualización
+  file.folder:
+    displayName: Carpeta
+  file.tags:
+    displayName: Etiquetas
+views:
+  - type: table
+    name: Proyectos
+    order:
+      - file.name
+      - estado
+      - entrega
+      - examen
+      - file.tags
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: cards
+    name: Tarjetas
+    order:
+      - file.name
+      - estado
+      - entrega
+      - examen
+      - file.tags
+      - file.mtime

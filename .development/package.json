@@ -1,0 +1,18 @@
+{
+  "name": "ponki-atlas",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "lint": "prettier --check src tests theme *.mjs *.json && tsc --noEmit",
+    "init:vault": "node --experimental-strip-types prepare.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "obsidian": "1.16.0",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3"
+  }
+}

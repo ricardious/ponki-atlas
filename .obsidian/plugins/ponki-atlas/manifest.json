@@ -1,0 +1,9 @@
+{
+  "id": "ponki-atlas",
+  "name": "Ponki Atlas",
+  "version": "0.2.0",
+  "minAppVersion": "1.10.0",
+  "description": "Inicio con calendario, tareas Markdown, proyectos, diario y sesiones de concentración.",
+  "author": "PonkiOS",
+  "isDesktopOnly": false
+}

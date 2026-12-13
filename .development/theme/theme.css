@@ -1,0 +1,46 @@
+.theme-dark {
+  --background-primary: #08090c;
+  --background-primary-alt: #101217;
+  --background-secondary: #030406;
+  --background-secondary-alt: #101217;
+  --background-modifier-border: #252930;
+  --text-normal: #f4f5f7;
+  --text-muted: #b0b6c1;
+  --atlas-red: #ff5360;
+  --atlas-link: #92d6cb;
+  --color-accent-hsl: 355, 100%, 66%;
+  --color-accent: #ff5360;
+  --text-on-accent: #08090c;
+}
+.theme-light {
+  --background-primary: #fafbf9;
+  --background-secondary: #eff2f1;
+  --background-modifier-border: #d5dede;
+  --text-normal: #202932;
+  --text-muted: #55616c;
+  --atlas-red: #b91f36;
+  --atlas-link: #266660;
+  --color-accent-hsl: 351, 71%, 42%;
+  --color-accent: #b91f36;
+  --text-on-accent: white;
+}
+body.theme-dark,
+body.theme-light {
+  --interactive-accent: var(--atlas-red);
+  --text-accent: var(--atlas-red);
+  --link-color: var(--atlas-link);
+  --link-external-color: var(--atlas-link);
+  --checkbox-color: var(--atlas-red);
+  --checkbox-radius: 50%;
+  --nav-item-radius: 6px;
+  --nav-item-background-active: color-mix(
+    in srgb,
+    var(--atlas-red) 12%,
+    transparent
+  );
+  --nav-item-color-active: var(--text-normal);
+  --blockquote-border-color: var(--atlas-red);
+  --h1-weight: 570;
+  --h2-weight: 550;
+  --line-height-normal: 1.6;
+}
