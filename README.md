@@ -13,7 +13,7 @@ git clone https://github.com/ricardious/ponki-atlas.git "$HOME/ponki-atlas"
 1. En Obsidian 1.10 o posterior elige **Abrir carpeta como bóveda** y selecciona `ponki-atlas`. La raíz del repositorio es la bóveda.
 2. Si confías en el código, permite el complemento de la comunidad **Ponki Atlas**. También puedes mantener el modo restringido y abrir `Atlas/Inicio.md` para usar las vistas nativas.
 3. En **Ajustes → Complementos principales** verifica **Bases**, **Notas diarias** y, si quieres insertar plantillas manualmente, **Plantillas**. El diario usa `05 Daily` y la plantilla `06 Templates/Daily.md`.
-4. Pulsa **Ctrl+P → Ponki Atlas: Abrir Inicio**. Las carpetas y las Bases ya están preparadas. La gráfica se llena al completar sesiones.
+4. Pulsa **Ctrl+P → Ponki Atlas: Mostrar los tres paneles**. Las carpetas y las Bases ya están preparadas. La gráfica se llena al completar sesiones.
 
 Si ya tienes una bóveda, clona en una carpeta nueva y revisa tu configuración anterior antes de mover notas.
 
@@ -38,9 +38,23 @@ git pull --ff-only
 
 **El repositorio distribuye la bóveda inicial.** Git ignora las notas nuevas, los adjuntos, el espacio de trabajo de Obsidian y el historial de Atlas. Los cambios en las Bases, las plantillas y la configuración ya versionada sí se registran. Revisa el diff antes de compartirlos. El plugin no hace commits ni sincroniza archivos con GitHub. Mantén un respaldo independiente de tus notas.
 
+## Organizar las pestañas
+
+Con **Ctrl+P** busca los comandos de Ponki Atlas. Puedes abrir cada vista por separado.
+
+| Comando | Ubicación inicial | Contenido |
+| --- | --- | --- |
+| Abrir Inicio | Centro | Paisaje, reloj, tareas, gráfica semanal, proyectos y lecturas |
+| Abrir Navegación | Izquierda | Carpetas PARA, calendario y actividad reciente |
+| Abrir Focus y diario | Derecha | Temporizador con cubo, mapa de actividad y nota diaria |
+
+Arrastra cada pestaña al grupo que prefieras. Puedes alternar entre Navegación y el explorador de archivos de Obsidian. **Mostrar los tres paneles** vuelve a mostrar las pestañas donde las dejaste y crea las que hayas cerrado. Si falta una barra lateral, Atlas abre una pestaña normal.
+
+Al elegir una fecha en el calendario se muestra el diario correspondiente en **Focus y diario**. Puedes cerrar esa pestaña y seguir trabajando mientras corre el temporizador.
+
 ## Dos formas de abrir Inicio
 
-- **Panel de Atlas**. La pestaña reúne los epiciclos, el paisaje, Focus con cubo, historial, gráficas y calendario. Pulsa **Abrir base** para consultar o editar proyectos y recursos con las herramientas nativas de Obsidian.
+- **Panel de Atlas**. Los iconos del encabezado abren Navegación y Focus. Pulsa **Abrir base** para consultar o editar proyectos y recursos con las herramientas nativas de Obsidian.
 - **Nota de Obsidian**. Abre `Atlas/Inicio.md` en modo lectura. Contiene dos vistas incrustadas, sin JavaScript. Funciona con Atlas desactivado si Bases está activo.
 
 `Atlas/Projects.base` consulta las notas de proyectos. `Atlas/Resources.base` reúne recursos, áreas y apuntes de Universidad, excluyendo `Propuestas/`. Cada base ofrece tabla y tarjetas. Los filtros personalizados solo afectan a la base. Los resúmenes del panel mantienen su propia selección. Al editar una propiedad en Bases se cambia el Markdown original. Si editas notas generadas por PonkiOS, el worker conserva tus modificaciones y puede guardar nuevas versiones en `Propuestas/`.

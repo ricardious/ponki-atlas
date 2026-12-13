@@ -1,4 +1,9 @@
-.workspace-leaf-content[data-type="ponki-atlas"] .view-content {
+.workspace-leaf-content:is(
+    [data-type="ponki-atlas"],
+    [data-type="ponki-atlas-navigation"],
+    [data-type="ponki-atlas-focus"]
+  )
+  .view-content {
   padding: 0;
   overflow: hidden;
 }

@@ -2,7 +2,6 @@
   box-sizing: border-box;
 }
 .atlas {
-  --nav-width: 232px;
   --bg: #08090c;
   --nav: #030406;
   --fg: #f4f5f7;
@@ -46,10 +45,7 @@ summary:hover {
   outline: 2px solid var(--red);
 }
 nav {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--nav-width);
-  padding: 24px 16px;
+  height: 100%;
   background: var(--nav);
   color: var(--soft);
   font-size: 14px;
@@ -93,9 +89,6 @@ summary::-webkit-details-marker {
 .active svg {
   color: var(--red);
 }
-main {
-  margin-left: var(--nav-width);
-}
 header {
   display: flex;
   align-items: center;
@@ -105,7 +98,7 @@ header {
   color: var(--soft);
   font-size: 13px;
 }
-header button:last-child {
+header [data-action="focus"] {
   margin-left: auto;
 }
 svg {
@@ -113,8 +106,7 @@ svg {
   flex-shrink: 0;
 }
 article {
-  width: min(86%, 840px);
-  margin: 26px auto 48px;
+  margin: 24px var(--edge);
 }
 h1,
 h2,
@@ -179,24 +171,9 @@ input:checked + span {
   margin: 60px auto;
   max-width: 665px;
 }
-.hide nav {
-  display: none;
-}
-.hide main {
-  margin: 0;
-}
 @container (max-width:830px) {
-  nav {
-    box-shadow: 0 0 0 100cqw #0006;
-  }
-  main {
-    margin: 0;
-  }
   article {
     margin-top: 22px;
-  }
-  .cols {
-    display: block;
   }
   label {
     font-size: 14px;
@@ -347,9 +324,6 @@ h2 small {
   .card {
     padding: 14px 16px;
   }
-  article {
-    width: 90%;
-  }
   .drawing {
     width: 38%;
   }
@@ -432,18 +406,18 @@ h2 small {
 .atlas.light {
   --muted: #f2e5e7;
 }
-article {
-  width: min(93%, 1070px);
-  margin: 24px auto;
-}
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 272px;
-  gap: 4%;
-}
 aside {
-  border-left: 1px solid var(--line);
-  padding-left: 27px;
+  height: 100%;
+  overflow: auto;
+  padding-inline: clamp(10px, 5cqw, 22px);
+  scrollbar-gutter: stable both-edges;
+}
+aside section {
+  max-width: 360px;
+  margin-inline: auto;
+}
+.legend {
+  flex-wrap: wrap;
 }
 aside h2 {
   font-size: 16px;
@@ -652,43 +626,17 @@ nav small {
 #save {
   font-size: 11px;
 }
-.zen nav,
-.zen header,
-.zen .desk,
 .zen aside section + section {
   display: none;
 }
-.zen main {
-  margin: 0;
-}
-.zen .layout {
-  display: grid;
-  grid-template-columns: minmax(260px, 360px);
-  justify-content: center;
-  align-content: center;
-  min-height: 88vh;
-}
 .zen aside {
-  border: none;
-  padding: 0;
+  display: grid;
+  align-content: safe center;
 }
-
-@container (max-width:1080px) {
-  nav {
-    box-shadow: 0 0 0 100cqw #0007;
-  }
-  main {
-    margin: 0;
-  }
+.zen aside section {
+  width: 100%;
 }
 @container (max-width:940px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) 230px;
-    gap: 3%;
-  }
-  aside {
-    padding-left: 15px;
-  }
   .drawing {
     width: 28%;
     top: -15%;
@@ -704,61 +652,8 @@ nav small {
   }
 }
 @container (max-width:800px) {
-  .layout,
-  .desk,
-  aside {
-    display: contents;
-  }
-  main:has(.layout) header {
-    padding-inline: max(5%, (100% - 620px) / 2);
-  }
-  article:has(.layout) {
-    display: flex;
-    flex-direction: column;
-    width: 90%;
-    max-width: 620px;
-  }
-  .desk section {
-    order: -4;
-  }
-  #next {
-    order: -3;
-  }
-  aside section:first-child {
-    order: -2;
-    margin-top: 18px;
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: 140px 1fr;
-    align-items: center;
-  }
-  aside h2 {
-    grid-column: 1/-1;
-  }
-  .heat {
-    gap: 6px;
-  }
-  .zen aside section:first-child {
-    display: block;
-    border: none;
-  }
-  .zen .layout {
-    display: grid;
-  }
-  .zen aside {
-    display: block;
-  }
-  .zen .desk {
-    display: none;
-  }
-  .zen article:has(.layout) {
-    display: block;
-  }
   .cols {
     display: grid;
-  }
-  aside section:nth-child(2) {
-    margin-top: 22px;
   }
   .drawing {
     width: 34%;
@@ -781,28 +676,6 @@ nav small {
   .reading .symbol {
     padding: 7px;
   }
-}
-@container (max-width:380px) {
-  aside section:first-child {
-    grid-template-columns: 110px 1fr;
-  }
-}
-@container (max-width:1080px) {
-  main {
-    margin-left: 0;
-  }
-}
-@container (max-width:800px) {
-  .zen aside section:first-child {
-    display: block;
-  }
-  .zen .desk {
-    display: none;
-  }
-}
-
-.overview {
-  order: -6;
 }
 
 .overview {
@@ -1089,28 +962,6 @@ nav small {
 .zen #phase {
   font-size: 15px;
 }
-@container (max-width:800px) {
-  .dial {
-    grid-row: 2/4;
-    width: 117px;
-    margin: 0;
-  }
-  #clock {
-    font-size: 25px;
-  }
-  #phase {
-    font-size: 11px;
-  }
-  .presets button {
-    padding: 5px;
-  }
-  .timer-actions {
-    margin: 0;
-  }
-  .zen .timer-actions {
-    margin-top: 15px;
-  }
-}
 @container (max-width:660px) {
   #local svg {
     width: clamp(90px, 26cqw, 116px);
@@ -1125,39 +976,31 @@ nav small {
     font-size: 12px;
   }
 }
-@container (max-width:380px) {
-  .dial {
-    width: 101px;
-  }
-  #clock {
-    font-size: 21px;
-  }
-  #phase {
-    font-size: 10px;
-  }
+@container (max-width:240px) {
   .presets {
     gap: 0;
   }
+  .presets button {
+    padding: 4px 2px;
+  }
+  .heat {
+    gap: 2px;
+  }
+  .legend span {
+    width: 100%;
+  }
+  nav {
+    padding-inline: 6px;
+  }
+  .zen #clock {
+    font-size: 28px;
+  }
 }
-
-@container (min-width:801px) {
-  main {
-    --gutter: clamp(20px, 2.25cqw, 36px);
-    --edge: max(var(--gutter), (100% - 1180px)/2);
-  }
-  main:has(.layout) header {
-    padding-inline: var(--edge);
-  }
-  article:has(.layout) {
-    width: auto;
-    margin-inline: var(--edge);
-  }
-  .atlas:not(.zen) .layout {
-    gap: var(--gutter);
-  }
-  .atlas:not(.zen) aside {
-    padding-left: var(--gutter);
-  }
+main {
+  --edge: max(clamp(12px, 3cqw, 32px), (100% - 900px) / 2);
+}
+main header {
+  padding-inline: var(--edge);
 }
 .atlas {
   --ice: #77afff;
@@ -1455,28 +1298,6 @@ button:disabled {
 #tree details {
   max-height: 245px;
   overflow: auto;
-}
-@container (max-width:1080px) {
-  nav {
-    z-index: 5;
-  }
-  .atlas:not(.hide):not(.zen) main {
-    pointer-events: none;
-  }
-  .shade {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-  }
-  .hide .shade,
-  .zen .shade {
-    display: none;
-  }
-}
-@container (min-width:1081px) {
-  .shade {
-    display: none;
-  }
 }
 #quick input {
   flex: 1 1 0;

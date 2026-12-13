@@ -127,7 +127,7 @@ function showToday(task, day, today, completed) {
 var import_obsidian = require("obsidian");
 
 // src/dashboard.css
-var dashboard_default = '* {\n  box-sizing: border-box;\n}\n.atlas {\n  --nav-width: 232px;\n  --bg: #08090c;\n  --nav: #030406;\n  --fg: #f4f5f7;\n  --soft: #b0b6c1;\n  --line: #252930;\n  --red: #ff5360;\n  --sea: #92d6cb;\n  background: var(--bg);\n  color: var(--fg);\n  margin: 0;\n  font:\n    16px/1.55 "IBM Plex Sans",\n    "Segoe UI",\n    system-ui,\n    sans-serif;\n}\n.atlas.light {\n  --bg: #fafbf9;\n  --nav: #eff2f1;\n  --fg: #202932;\n  --soft: #55616c;\n  --line: #d5dede;\n  --red: #b91f36;\n  --sea: #266660;\n}\nbutton,\nsummary {\n  cursor: pointer;\n  background: none;\n  color: inherit;\n  border: 0;\n  text-align: left;\n  font: inherit;\n  padding: 0;\n}\nbutton:hover,\nsummary:hover {\n  color: var(--red);\n}\n:focus-visible {\n  outline: 2px solid var(--red);\n}\nnav {\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: var(--nav-width);\n  padding: 24px 16px;\n  background: var(--nav);\n  color: var(--soft);\n  font-size: 14px;\n  z-index: 2;\n  overflow: auto;\n}\nnav button,\nsummary,\nnav strong {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 9px 12px;\n  width: 100%;\n  border-radius: 6px;\n}\nnav strong {\n  font-size: 18px;\n  color: var(--fg);\n  margin-bottom: 30px;\n}\nnav small {\n  display: block;\n  margin: 32px 12px 9px;\n  font-weight: 600;\n}\ndetails button {\n  padding-left: 42px;\n  font-size: 13px;\n}\ndetails[open] summary {\n  color: var(--fg);\n}\nsummary::-webkit-details-marker {\n  display: none;\n}\n.active {\n  background: color-mix(in srgb, var(--fg) 7%, transparent);\n  color: var(--fg);\n}\n.active svg {\n  color: var(--red);\n}\nmain {\n  margin-left: var(--nav-width);\n}\nheader {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n  padding: 14px 25px;\n  border-bottom: 1px solid var(--line);\n  color: var(--soft);\n  font-size: 13px;\n}\nheader button:last-child {\n  margin-left: auto;\n}\nsvg {\n  vertical-align: middle;\n  flex-shrink: 0;\n}\narticle {\n  width: min(86%, 840px);\n  margin: 26px auto 48px;\n}\nh1,\nh2,\np {\n  margin: 0;\n}\nh1 {\n  font-size: clamp(36px, 4cqw, 52px);\n  font-weight: 560;\n  letter-spacing: -0.05em;\n  line-height: 1.2;\n}\nh2 {\n  font-weight: 560;\n  letter-spacing: -0.035em;\n  font-size: 22px;\n  margin: 25px 0 12px;\n}\nsmall,\ntime {\n  font-size: 13px;\n  color: var(--soft);\n}\nlabel {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  width: 100%;\n  min-height: 44px;\n  padding: 9px 0;\n  border-bottom: 1px solid var(--line);\n  cursor: pointer;\n}\ntime {\n  margin-left: auto;\n}\ninput {\n  appearance: none;\n  width: 17px;\n  height: 17px;\n  flex-shrink: 0;\n  margin: 0;\n  border: 1.5px solid var(--soft);\n  border-radius: 5px;\n  cursor: pointer;\n}\ninput:checked {\n  background: var(--red);\n  border-color: var(--red);\n}\ninput:checked:after {\n  content: "\u2713";\n  color: var(--bg);\n  display: block;\n  text-align: center;\n}\ninput:checked + span {\n  color: var(--soft);\n  text-decoration: line-through;\n}\n.note {\n  margin: 60px auto;\n  max-width: 665px;\n}\n.hide nav {\n  display: none;\n}\n.hide main {\n  margin: 0;\n}\n@container (max-width:830px) {\n  nav {\n    box-shadow: 0 0 0 100cqw #0006;\n  }\n  main {\n    margin: 0;\n  }\n  article {\n    margin-top: 22px;\n  }\n  .cols {\n    display: block;\n  }\n  label {\n    font-size: 14px;\n  }\n  header {\n    padding: 15px;\n    gap: 10px;\n  }\n}\n.atlas {\n  --face: #101217;\n  --violet: #b9a6f4;\n  --gold: #e8ba7c;\n}\n.atlas.light {\n  --face: white;\n  --violet: #66539b;\n  --gold: #955c21;\n}\nsummary svg:last-child {\n  margin-left: auto;\n  width: 14px;\n}\ndetails[open] summary svg:last-child {\n  transform: rotate(90deg);\n}\ndetails button {\n  padding: 6px 4px 6px 12px;\n  margin-left: 21px;\n  width: calc(100% - 21px);\n  border-left: 1px solid var(--line);\n  border-radius: 0;\n}\ndetails button.active {\n  border-color: var(--red);\n}\nh2 {\n  font-size: 20px;\n}\nh2 small {\n  margin-left: 7px;\n  font-size: 12px;\n  font-weight: 450;\n  letter-spacing: 0;\n}\n.cols {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 16px;\n}\n.card {\n  background: var(--face);\n  border: 1px solid color-mix(in srgb, var(--tone) 15%, var(--face));\n  border-radius: 13px;\n  display: flex;\n  position: relative;\n  padding: 18px 21px;\n  overflow: hidden;\n  gap: 13px;\n  align-items: center;\n}\n.tone3,\n.tone2 {\n  --tone: var(--red);\n}\n.tone4 {\n  --tone: var(--gold);\n}\n.tone1 {\n  --tone: var(--violet);\n}\n.project {\n  align-items: flex-start;\n  flex-direction: column;\n  gap: 10px;\n  background: linear-gradient(\n    100deg,\n    var(--face) 40%,\n    color-mix(in srgb, var(--tone) 7%, var(--face))\n  );\n}\n.project:before {\n  content: "";\n  position: absolute;\n  inset: 0 0 0 44%;\n  background: radial-gradient(var(--tone) 0.85px, transparent 1px) 0 0 / 13px\n    13px;\n  opacity: 0.23;\n  mask-image: linear-gradient(90deg, transparent, black);\n}\n.drawing {\n  width: 37%;\n  height: 88%;\n  position: absolute;\n  right: 2.5%;\n  top: 6%;\n  color: var(--tone);\n}\n.symbol {\n  color: var(--tone);\n  display: flex;\n}\n.symbol svg {\n  width: 21px;\n  height: 21px;\n}\n.words {\n  display: grid;\n  gap: 2px;\n}\n.words b {\n  font-size: 17px;\n  font-weight: 560;\n  letter-spacing: -0.025em;\n}\n.reading .words b {\n  font-size: 15px;\n}\n.reading .symbol {\n  background: color-mix(in srgb, var(--tone) 10%, transparent);\n  padding: 10px;\n  border-radius: 10px;\n}\n.reading > svg {\n  margin-left: auto;\n  color: var(--soft);\n}\n.card:hover {\n  border-color: var(--tone);\n  color: var(--fg);\n}\n@container (max-width:990px) {\n  .drawing {\n    width: 32%;\n  }\n  .card {\n    padding: 16px;\n  }\n  .words b {\n    font-size: 15px;\n  }\n}\n@container (max-width:685px) {\n  .cols {\n    grid-template-columns: 1fr;\n    gap: 10px;\n  }\n  .card {\n    padding: 14px 16px;\n  }\n  article {\n    width: 90%;\n  }\n  .drawing {\n    width: 38%;\n  }\n}\nh2 small {\n  margin-left: auto;\n  white-space: nowrap;\n}\n.suggestion {\n  display: flex;\n  gap: 14px;\n  align-items: center;\n  margin-top: 22px;\n  width: 100%;\n  background: linear-gradient(\n    90deg,\n    color-mix(in srgb, var(--violet) 10%, var(--bg)),\n    transparent\n  );\n  padding: 13px 16px;\n  border-radius: 10px;\n  color: var(--violet);\n}\n.suggestion span {\n  display: grid;\n  gap: 2px;\n}\n.suggestion b {\n  font-size: 15px;\n  font-weight: 550;\n  color: var(--fg);\n}\n.suggestion svg:last-child {\n  margin-left: auto;\n}\n.suggestion:hover b {\n  color: var(--violet);\n}\n.suggestion svg:first-child {\n  width: 21px;\n  height: 21px;\n}\n.project .words {\n  gap: 3px;\n}\n.progress {\n  width: 118px;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  margin-top: 3px;\n  font-size: 12px;\n  color: var(--tone);\n  font-variant-numeric: tabular-nums;\n}\n.progress i {\n  flex: 1;\n  height: 3px;\n  background: color-mix(in srgb, var(--tone) 17%, transparent);\n  border-radius: 9px;\n  overflow: hidden;\n}\n.progress i:before {\n  content: "";\n  display: block;\n  width: var(--amount);\n  height: 100%;\n  background: var(--tone);\n}\n.project {\n  gap: 6px;\n  padding-block: 14px;\n}\n.reading {\n  padding-block: 14px;\n}\n.atlas {\n  --muted: #282025;\n}\n.atlas.light {\n  --muted: #f2e5e7;\n}\narticle {\n  width: min(93%, 1070px);\n  margin: 24px auto;\n}\n.layout {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 272px;\n  gap: 4%;\n}\naside {\n  border-left: 1px solid var(--line);\n  padding-left: 27px;\n}\naside h2 {\n  font-size: 16px;\n  display: flex;\n  gap: 9px;\n  align-items: center;\n  letter-spacing: -0.015em;\n  margin: 0 0 14px;\n}\naside h2 svg {\n  color: var(--soft);\n}\naside section {\n  padding: 20px 0 24px;\n}\naside section + section {\n  border-top: 1px solid var(--line);\n}\n#shape,\naside h2 button {\n  margin-left: auto;\n  color: var(--soft);\n  display: flex;\n  padding: 5px;\n}\n#shape:hover,\naside button:hover {\n  color: var(--red);\n}\n#shape {\n  float: right;\n}\nlabel {\n  font-size: 14px;\n  gap: 12px;\n  min-height: 48px;\n}\ninput {\n  display: grid;\n  place-items: center;\n  width: 19px;\n  height: 19px;\n  border-radius: 50%;\n  border: 1.6px solid var(--soft);\n}\ninput:checked:after {\n  content: "";\n  width: 8px;\n  height: 4px;\n  border: solid var(--bg);\n  border-width: 0 0 2px 2px;\n  transform: translateY(-1px) rotate(-45deg);\n}\n.square input {\n  border-radius: 5px;\n}\nlabel:hover input {\n  border-color: var(--red);\n  box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 10%, transparent);\n}\n.suggestion {\n  margin-top: 18px;\n  padding: 12px;\n  gap: 10px;\n}\n.suggestion b {\n  font-size: 14px;\n}\n.suggestion small {\n  font-size: 12.5px;\n}\n.cols {\n  gap: 13px;\n}\n.card {\n  padding: 16px;\n  gap: 10px;\n}\n.words b {\n  font-size: 15px;\n}\n.drawing {\n  width: 35%;\n  right: 1%;\n}\n.reading .symbol {\n  padding: 7px;\n}\n.reading .words b {\n  font-size: 14px;\n}\n.card small {\n  font-size: 12px;\n}\n.project {\n  gap: 8px;\n}\nnav {\n  padding: 18px 15px;\n}\nnav strong {\n  margin-bottom: 22px;\n}\nnav small {\n  margin: 22px 12px 8px;\n}\n#calendar {\n  border-top: 1px solid var(--line);\n  margin-top: 32px;\n  padding: 20px 1px;\n}\n.month {\n  display: flex;\n  align-items: center;\n  font-size: 13px;\n  font-weight: 550;\n  color: var(--fg);\n  padding: 0 3px 10px;\n}\n.month span {\n  margin-right: auto;\n  text-transform: capitalize;\n}\n.month button {\n  width: auto;\n  padding: 4px;\n  color: var(--soft);\n}\n.month button:hover {\n  color: var(--red);\n}\n.dates {\n  display: grid;\n  grid-template-columns: repeat(7, 1fr);\n  gap: 3px 0;\n  text-align: center;\n  align-items: center;\n  font-size: 12px;\n}\n.dates button {\n  padding: 0;\n  justify-content: center;\n  aspect-ratio: 1;\n  position: relative;\n  border-radius: 50%;\n  font-variant-numeric: tabular-nums;\n}\n.dates button:hover {\n  background: var(--line);\n}\n.dates .current {\n  box-shadow: inset 0 0 0 1px var(--red);\n}\n.dates .picked {\n  background: var(--red);\n  color: var(--nav);\n  font-weight: 650;\n}\n.dates span {\n  padding-bottom: 7px;\n  font-size: 11px;\n}\n.heat {\n  display: grid;\n  grid-template-rows: repeat(7, 1fr);\n  grid-auto-flow: column;\n  grid-template-columns: repeat(17, 1fr);\n  gap: 4px;\n}\n.heat button,\n.legend i {\n  background: color-mix(in srgb, var(--red) var(--intensity), var(--muted));\n  aspect-ratio: 1;\n  border-radius: 2.5px;\n  display: block;\n}\n.heat button:is(:focus-visible, :hover),\n.heat .chosen {\n  outline: 1px solid var(--red);\n  outline-offset: 1px;\n}\n.heat button:disabled {\n  visibility: hidden;\n}\n.legend {\n  display: flex;\n  gap: 4px;\n  align-items: center;\n  font-size: 11px;\n  color: var(--soft);\n  margin: 10px 0 0;\n}\n.legend i {\n  width: 9px;\n}\n.legend span {\n  margin-right: auto;\n}\n#detail {\n  display: block;\n  font-size: 12px;\n  color: var(--soft);\n  margin-bottom: 10px;\n  min-height: 19px;\n}\n#save {\n  font-size: 11px;\n}\n.zen nav,\n.zen header,\n.zen .desk,\n.zen aside section + section {\n  display: none;\n}\n.zen main {\n  margin: 0;\n}\n.zen .layout {\n  display: grid;\n  grid-template-columns: minmax(260px, 360px);\n  justify-content: center;\n  align-content: center;\n  min-height: 88vh;\n}\n.zen aside {\n  border: none;\n  padding: 0;\n}\n\n@container (max-width:1080px) {\n  nav {\n    box-shadow: 0 0 0 100cqw #0007;\n  }\n  main {\n    margin: 0;\n  }\n}\n@container (max-width:940px) {\n  .layout {\n    grid-template-columns: minmax(0, 1fr) 230px;\n    gap: 3%;\n  }\n  aside {\n    padding-left: 15px;\n  }\n  .drawing {\n    width: 28%;\n    top: -15%;\n  }\n  .reading > svg {\n    display: none;\n  }\n  .card {\n    padding: 12px;\n  }\n  .reading .symbol {\n    padding: 4px;\n  }\n}\n@container (max-width:800px) {\n  .layout,\n  .desk,\n  aside {\n    display: contents;\n  }\n  main:has(.layout) header {\n    padding-inline: max(5%, (100% - 620px) / 2);\n  }\n  article:has(.layout) {\n    display: flex;\n    flex-direction: column;\n    width: 90%;\n    max-width: 620px;\n  }\n  .desk section {\n    order: -4;\n  }\n  #next {\n    order: -3;\n  }\n  aside section:first-child {\n    order: -2;\n    margin-top: 18px;\n    border-top: 1px solid var(--line);\n    display: grid;\n    grid-template-columns: 140px 1fr;\n    align-items: center;\n  }\n  aside h2 {\n    grid-column: 1/-1;\n  }\n  .heat {\n    gap: 6px;\n  }\n  .zen aside section:first-child {\n    display: block;\n    border: none;\n  }\n  .zen .layout {\n    display: grid;\n  }\n  .zen aside {\n    display: block;\n  }\n  .zen .desk {\n    display: none;\n  }\n  .zen article:has(.layout) {\n    display: block;\n  }\n  .cols {\n    display: grid;\n  }\n  aside section:nth-child(2) {\n    margin-top: 22px;\n  }\n  .drawing {\n    width: 34%;\n    top: 6%;\n  }\n}\n@container (max-width:585px) {\n  .cols {\n    grid-template-columns: 1fr;\n  }\n  .reading > svg {\n    display: block;\n  }\n  .card {\n    padding: 14px 17px;\n  }\n  .presets button {\n    padding-inline: 4px;\n  }\n  .reading .symbol {\n    padding: 7px;\n  }\n}\n@container (max-width:380px) {\n  aside section:first-child {\n    grid-template-columns: 110px 1fr;\n  }\n}\n@container (max-width:1080px) {\n  main {\n    margin-left: 0;\n  }\n}\n@container (max-width:800px) {\n  .zen aside section:first-child {\n    display: block;\n  }\n  .zen .desk {\n    display: none;\n  }\n}\n\n.overview {\n  order: -6;\n}\n\n.overview {\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  border-radius: 15px;\n  height: clamp(160px, 14cqw, 216px);\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  padding: 0 5%;\n  color: #fff;\n}\n\n.overview:after {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  z-index: -1;\n}\n.overview:after {\n  content: "";\n  background: linear-gradient(90deg, #060b16bb, #0b17254d 36%, transparent 65%);\n}\n.overview h1 {\n  font-size: 38px;\n  line-height: 1.2;\n  margin: 0;\n  color: inherit;\n}\n.overview p {\n  font-size: 15px;\n  margin: 6px 0 0;\n  color: #fff6ed;\n}\n@container (max-width:660px) {\n  .overview {\n    height: 144px;\n  }\n  .overview h1 {\n    font-size: 29px;\n  }\n  .overview p {\n    font-size: 13px;\n  }\n  .overview:after {\n    background: linear-gradient(90deg, #101e32db, transparent 76%);\n  }\n}\n.progress i {\n  height: 10px;\n  border-radius: 0;\n  mask-image: repeating-linear-gradient(\n    90deg,\n    black 0 2px,\n    transparent 2px 4px\n  );\n}\n.progress i:before {\n  border-radius: 0;\n}\n.overview canvas {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: 56% center;\n  z-index: -1;\n}\n#week {\n  display: flex;\n  align-items: center;\n  gap: 4%;\n  margin-top: 24px;\n  padding: 14px 3%;\n  background: radial-gradient(circle, var(--line) 0.7px, transparent 1px) right\n    top/12px 12px;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n}\n.stats {\n  font-size: 14px;\n  color: var(--soft);\n  white-space: nowrap;\n}\n.stats strong {\n  display: block;\n  color: var(--fg);\n  font-size: 26px;\n  font-weight: 550;\n  letter-spacing: -0.035em;\n}\n.stats output {\n  font-size: 13px;\n  color: var(--gold);\n}\n.towers {\n  flex: 1;\n  display: grid;\n  grid-template-columns: repeat(7, 1fr);\n}\n.towers button {\n  display: grid;\n  justify-items: center;\n  align-content: end;\n  font-size: 13px;\n  color: var(--red);\n  gap: 6px;\n}\n.towers button span {\n  color: var(--soft);\n}\n.towers button[aria-pressed="true"],\n.towers button[aria-pressed="true"] span {\n  color: var(--gold);\n}\n.towers button:hover {\n  color: var(--red);\n}\n.towers svg {\n  width: min(76%, 44px);\n  height: auto;\n  overflow: visible;\n}\n@container (max-width:680px) {\n  #week {\n    order: -1;\n    display: block;\n    padding: 14px;\n  }\n  .stats {\n    display: grid;\n    grid-template-columns: 1fr auto;\n    align-items: center;\n  }\n  .stats strong {\n    font-size: 21px;\n  }\n  .stats output {\n    grid-row: 2;\n    grid-column: 1/3;\n  }\n  .towers {\n    margin-top: 5px;\n  }\n  .towers button {\n    font-size: 12px;\n  }\n}\n.sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n}\n\n.overview {\n  flex-direction: row;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 6px;\n}\n#local {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: white;\n  text-shadow: 0 1px 5px #06102299;\n}\n#local svg {\n  display: block;\n  width: clamp(130px, 10cqw, 154px);\n  flex: none;\n}\n.overview .readout {\n  display: block;\n  font-weight: 500;\n  font-size: 34px;\n  letter-spacing: -0.035em;\n  font-variant-numeric: tabular-nums;\n  color: white;\n}\n.overview .date {\n  display: block;\n  margin-top: 2px;\n  color: #edf2f7;\n}\n\n.overview p {\n  font-size: 14px;\n  color: #eef0f6;\n  margin-top: 4px;\n}\n.dial {\n  position: relative;\n  width: 148px;\n  aspect-ratio: 1;\n  display: grid;\n  place-content: center;\n  margin: 0 auto 16px;\n  text-align: center;\n}\n.dial svg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  color: var(--line);\n}\n#arc {\n  color: color-mix(in srgb, var(--soft) 74%, var(--line));\n}\n.dial.running #arc {\n  color: var(--red);\n}\n#clock {\n  font-variant-numeric: tabular-nums;\n  font-size: 31px;\n  letter-spacing: -0.04em;\n  line-height: 1.3;\n  font-weight: 450;\n}\n#phase {\n  font-size: 12px;\n  color: var(--soft);\n  margin-top: 3px;\n}\n.timer-actions,\n.presets {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 6px;\n}\n.presets button {\n  color: var(--soft);\n  font-size: 12px;\n  padding: 4px 9px;\n  border-radius: 6px;\n}\n.presets button[aria-pressed="true"] {\n  color: var(--fg);\n  background: var(--line);\n}\n.timer-actions {\n  margin-top: 13px;\n  gap: 8px;\n}\n.timer-actions button {\n  color: var(--soft);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 8px;\n}\n.timer-actions #play {\n  background: var(--face);\n  border: 1px solid var(--line);\n  color: var(--fg);\n  font-size: 13px;\n  gap: 8px;\n  width: 112px;\n  border-radius: 9px;\n}\n#play svg {\n  color: var(--red);\n}\n#play:hover,\n.presets button:hover {\n  background: var(--line);\n  color: var(--fg);\n}\n.zen .dial {\n  width: min(68cqw, 260px);\n  margin: 20px auto 28px;\n}\n.zen #clock {\n  font-size: clamp(38px, 10cqw, 53px);\n}\n.zen #phase {\n  font-size: 15px;\n}\n@container (max-width:800px) {\n  .dial {\n    grid-row: 2/4;\n    width: 117px;\n    margin: 0;\n  }\n  #clock {\n    font-size: 25px;\n  }\n  #phase {\n    font-size: 11px;\n  }\n  .presets button {\n    padding: 5px;\n  }\n  .timer-actions {\n    margin: 0;\n  }\n  .zen .timer-actions {\n    margin-top: 15px;\n  }\n}\n@container (max-width:660px) {\n  #local svg {\n    width: clamp(90px, 26cqw, 116px);\n  }\n  #local {\n    gap: 4px;\n  }\n  .overview .readout {\n    font-size: 26px;\n  }\n  .overview p {\n    font-size: 12px;\n  }\n}\n@container (max-width:380px) {\n  .dial {\n    width: 101px;\n  }\n  #clock {\n    font-size: 21px;\n  }\n  #phase {\n    font-size: 10px;\n  }\n  .presets {\n    gap: 0;\n  }\n}\n\n@container (min-width:801px) {\n  main {\n    --gutter: clamp(20px, 2.25cqw, 36px);\n    --edge: max(var(--gutter), (100% - 1180px)/2);\n  }\n  main:has(.layout) header {\n    padding-inline: var(--edge);\n  }\n  article:has(.layout) {\n    width: auto;\n    margin-inline: var(--edge);\n  }\n  .atlas:not(.zen) .layout {\n    gap: var(--gutter);\n  }\n  .atlas:not(.zen) aside {\n    padding-left: var(--gutter);\n  }\n}\n.atlas {\n  --ice: #77afff;\n  --peach: #ff9e65;\n}\n.atlas.light {\n  --ice: #2463ad;\n  --peach: #b85012;\n}\n#focusCube {\n  stroke-linejoin: round;\n}\n.zen #focusCube {\n  width: 52px;\n  height: 52px;\n}\nnav button.active {\n  background: color-mix(in srgb, var(--red) 12%, var(--nav));\n}\n#arc {\n  color: color-mix(in srgb, var(--red) 68%, var(--line));\n}\n.heat .chosen {\n  outline-color: var(--fg);\n}\n.towers button {\n  color: color-mix(in srgb, var(--red) 72%, var(--soft));\n}\n.towers button[aria-pressed="true"],\n.towers button[aria-pressed="true"] span,\n.stats output {\n  color: var(--red);\n}\n.towers button[aria-pressed="true"] svg path:last-child {\n  fill-opacity: 0.86;\n}\n.towers button:hover {\n  color: var(--fg);\n}\n#calendar {\n  margin-top: 20px;\n  padding: 16px 0;\n}\n.dates button {\n  padding-bottom: 4px;\n}\n.dots {\n  display: flex;\n  gap: 2px;\n  position: absolute;\n  bottom: 2px;\n}\n.dots i,\n.keys i {\n  display: inline-block;\n  border-radius: 50%;\n  width: 4px;\n  height: 4px;\n  background: var(--event);\n}\n.due {\n  --event: var(--red);\n}\n.exam {\n  --event: var(--gold);\n}\n.note-dot {\n  --event: var(--sea);\n}\n.picked .dots i {\n  box-shadow: 0 0 0 1px var(--nav);\n}\n.keys {\n  font-size: 10px;\n  display: flex;\n  justify-content: space-between;\n  padding: 10px 4px 0;\n}\n.keys i {\n  width: 6px;\n  height: 6px;\n  margin-right: 4px;\n}\n#appointment {\n  font-size: 13px;\n  color: var(--event);\n  margin: 6px 0;\n}\n#recent {\n  border-top: 1px solid var(--line);\n  padding: 16px 2px;\n}\n#recent h2,\n#logbook h2 {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 13px;\n  letter-spacing: 0;\n  color: var(--fg);\n  margin: 0 0 8px;\n  font-weight: 570;\n}\n#recent h2 button {\n  color: var(--red);\n  width: auto;\n  padding: 5px 0;\n  font-size: 11px;\n}\n.event {\n  width: 100%;\n  display: grid;\n  grid-template-columns: 16px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 1px 7px;\n  padding: 9px 2px;\n  border-radius: 6px;\n}\n.event svg {\n  width: 15px;\n  height: 15px;\n  color: var(--event);\n}\n.event b {\n  font-weight: 510;\n  font-size: 11.5px;\n  color: var(--fg);\n}\n.event time {\n  font-size: 10px;\n}\n.event span {\n  grid-column: 2/-1;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  font-size: 11px;\n  color: var(--soft);\n}\n.event:hover {\n  background: var(--face);\n}\n#logbook {\n  max-height: 85vh;\n  width: min(92cqw, 470px);\n  padding: 20px;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  background: var(--bg);\n  color: var(--fg);\n}\n#logbook::backdrop {\n  background: #0009;\n}\n#logbook h2 {\n  font-size: 18px;\n}\n#logbook h2 button {\n  padding: 5px;\n}\n#logbook .entries {\n  max-height: 60vh;\n  overflow: auto;\n}\n#logbook .event {\n  padding: 12px 5px;\n  border-top: 1px solid var(--line);\n}\n#logbook .event b {\n  font-size: 13px;\n}\n#logbook .event span {\n  font-size: 12px;\n  white-space: normal;\n}\n#logbook p {\n  font-size: 12px;\n  color: var(--soft);\n  margin-top: 8px;\n}\n.atlas {\n  height: 100%;\n  position: relative;\n  overflow: hidden;\n  text-align: left;\n  user-select: text;\n}\nmain {\n  height: 100%;\n  overflow: auto;\n  scrollbar-gutter: stable both-edges;\n}\nnav {\n  overscroll-behavior: contain;\n}\nnav button,\n.words b,\n.words small {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.words {\n  min-width: 0;\n}\n.project .words {\n  max-width: 68%;\n}\nlabel span,\n.suggestion span,\n.entry-title {\n  overflow-wrap: anywhere;\n}\nbutton:disabled {\n  opacity: 0.55;\n  cursor: default;\n}\n.quiet {\n  color: var(--soft);\n  font-size: 13px;\n}\n#quick {\n  display: flex;\n  gap: 8px;\n  margin-top: 10px;\n}\n#quick input {\n  display: block;\n  width: 100%;\n  height: 36px;\n  min-width: 0;\n  border-radius: 7px;\n  padding: 6px 10px;\n  background: var(--face);\n  border: 1px solid var(--line);\n  font: inherit;\n  font-size: 13px;\n  color: var(--fg);\n}\n.actions {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin: 8px 0;\n  gap: 6px;\n}\n.action {\n  font-size: 13px;\n  padding: 6px 10px;\n  border-radius: 7px;\n  background: var(--face);\n  color: var(--fg);\n  border: 1px solid var(--line);\n}\n.action:hover {\n  border-color: var(--red);\n}\n#appointments button {\n  color: var(--event);\n  display: block;\n  font-size: 13px;\n  overflow-wrap: anywhere;\n  padding: 6px 0;\n}\n#tasks {\n  max-height: 280px;\n  overflow: auto;\n}\n#tasks label {\n  padding: 6px 0;\n}\n#recentList:empty:after {\n  content: "A\xFAn no hay actividad.";\n  font-size: 12px;\n}\n.atlas button {\n  touch-action: manipulation;\n}\n#logbook {\n  color-scheme: dark;\n}\n.atlas.light #logbook {\n  color-scheme: light;\n}\n#logbook input {\n  width: auto;\n}\n#tree details button {\n  display: block;\n  padding-left: 28px;\n}\n#tree details button:hover {\n  background: var(--face);\n}\n#tree details {\n  max-height: 245px;\n  overflow: auto;\n}\n@container (max-width:1080px) {\n  nav {\n    z-index: 5;\n  }\n  .atlas:not(.hide):not(.zen) main {\n    pointer-events: none;\n  }\n  .shade {\n    position: absolute;\n    inset: 0;\n    z-index: 3;\n  }\n  .hide .shade,\n  .zen .shade {\n    display: none;\n  }\n}\n@container (min-width:1081px) {\n  .shade {\n    display: none;\n  }\n}\n#quick input {\n  flex: 1 1 0;\n  cursor: text;\n}\n#quick button {\n  flex: none;\n}\n#openDay {\n  font-size: 13px;\n  color: var(--soft);\n}\n#openDay:hover {\n  color: var(--red);\n}\n#openDay[hidden] {\n  display: none;\n}\n.atlas {\n  scrollbar-width: thin;\n  scrollbar-color: var(--line) transparent;\n}\n.atlas * {\n  scrollbar-width: thin;\n  scrollbar-color: var(--line) transparent;\n}\n@container (max-width:460px) {\n  .actions {\n    flex-wrap: wrap;\n  }\n  .overview p {\n    max-width: 160px;\n  }\n  #local {\n    gap: 0;\n  }\n  #local svg {\n    width: 86px;\n  }\n}\n#quick[hidden],\n#startDay[hidden] {\n  display: none;\n}\n#startDay {\n  margin-top: 10px;\n}\n.collection {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.collection button {\n  font-size: 13px;\n  letter-spacing: 0;\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  color: var(--soft);\n  font-weight: 450;\n  white-space: nowrap;\n}\n.collection button:hover {\n  color: var(--red);\n}\n.collection svg {\n  width: 15px;\n  height: 15px;\n}\n';
+var dashboard_default = '* {\n  box-sizing: border-box;\n}\n.atlas {\n  --bg: #08090c;\n  --nav: #030406;\n  --fg: #f4f5f7;\n  --soft: #b0b6c1;\n  --line: #252930;\n  --red: #ff5360;\n  --sea: #92d6cb;\n  background: var(--bg);\n  color: var(--fg);\n  margin: 0;\n  font:\n    16px/1.55 "IBM Plex Sans",\n    "Segoe UI",\n    system-ui,\n    sans-serif;\n}\n.atlas.light {\n  --bg: #fafbf9;\n  --nav: #eff2f1;\n  --fg: #202932;\n  --soft: #55616c;\n  --line: #d5dede;\n  --red: #b91f36;\n  --sea: #266660;\n}\nbutton,\nsummary {\n  cursor: pointer;\n  background: none;\n  color: inherit;\n  border: 0;\n  text-align: left;\n  font: inherit;\n  padding: 0;\n}\nbutton:hover,\nsummary:hover {\n  color: var(--red);\n}\n:focus-visible {\n  outline: 2px solid var(--red);\n}\nnav {\n  height: 100%;\n  background: var(--nav);\n  color: var(--soft);\n  font-size: 14px;\n  z-index: 2;\n  overflow: auto;\n}\nnav button,\nsummary,\nnav strong {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 9px 12px;\n  width: 100%;\n  border-radius: 6px;\n}\nnav strong {\n  font-size: 18px;\n  color: var(--fg);\n  margin-bottom: 30px;\n}\nnav small {\n  display: block;\n  margin: 32px 12px 9px;\n  font-weight: 600;\n}\ndetails button {\n  padding-left: 42px;\n  font-size: 13px;\n}\ndetails[open] summary {\n  color: var(--fg);\n}\nsummary::-webkit-details-marker {\n  display: none;\n}\n.active {\n  background: color-mix(in srgb, var(--fg) 7%, transparent);\n  color: var(--fg);\n}\n.active svg {\n  color: var(--red);\n}\nheader {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n  padding: 14px 25px;\n  border-bottom: 1px solid var(--line);\n  color: var(--soft);\n  font-size: 13px;\n}\nheader [data-action="focus"] {\n  margin-left: auto;\n}\nsvg {\n  vertical-align: middle;\n  flex-shrink: 0;\n}\narticle {\n  margin: 24px var(--edge);\n}\nh1,\nh2,\np {\n  margin: 0;\n}\nh1 {\n  font-size: clamp(36px, 4cqw, 52px);\n  font-weight: 560;\n  letter-spacing: -0.05em;\n  line-height: 1.2;\n}\nh2 {\n  font-weight: 560;\n  letter-spacing: -0.035em;\n  font-size: 22px;\n  margin: 25px 0 12px;\n}\nsmall,\ntime {\n  font-size: 13px;\n  color: var(--soft);\n}\nlabel {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  width: 100%;\n  min-height: 44px;\n  padding: 9px 0;\n  border-bottom: 1px solid var(--line);\n  cursor: pointer;\n}\ntime {\n  margin-left: auto;\n}\ninput {\n  appearance: none;\n  width: 17px;\n  height: 17px;\n  flex-shrink: 0;\n  margin: 0;\n  border: 1.5px solid var(--soft);\n  border-radius: 5px;\n  cursor: pointer;\n}\ninput:checked {\n  background: var(--red);\n  border-color: var(--red);\n}\ninput:checked:after {\n  content: "\u2713";\n  color: var(--bg);\n  display: block;\n  text-align: center;\n}\ninput:checked + span {\n  color: var(--soft);\n  text-decoration: line-through;\n}\n.note {\n  margin: 60px auto;\n  max-width: 665px;\n}\n@container (max-width:830px) {\n  article {\n    margin-top: 22px;\n  }\n  label {\n    font-size: 14px;\n  }\n  header {\n    padding: 15px;\n    gap: 10px;\n  }\n}\n.atlas {\n  --face: #101217;\n  --violet: #b9a6f4;\n  --gold: #e8ba7c;\n}\n.atlas.light {\n  --face: white;\n  --violet: #66539b;\n  --gold: #955c21;\n}\nsummary svg:last-child {\n  margin-left: auto;\n  width: 14px;\n}\ndetails[open] summary svg:last-child {\n  transform: rotate(90deg);\n}\ndetails button {\n  padding: 6px 4px 6px 12px;\n  margin-left: 21px;\n  width: calc(100% - 21px);\n  border-left: 1px solid var(--line);\n  border-radius: 0;\n}\ndetails button.active {\n  border-color: var(--red);\n}\nh2 {\n  font-size: 20px;\n}\nh2 small {\n  margin-left: 7px;\n  font-size: 12px;\n  font-weight: 450;\n  letter-spacing: 0;\n}\n.cols {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 16px;\n}\n.card {\n  background: var(--face);\n  border: 1px solid color-mix(in srgb, var(--tone) 15%, var(--face));\n  border-radius: 13px;\n  display: flex;\n  position: relative;\n  padding: 18px 21px;\n  overflow: hidden;\n  gap: 13px;\n  align-items: center;\n}\n.tone3,\n.tone2 {\n  --tone: var(--red);\n}\n.tone4 {\n  --tone: var(--gold);\n}\n.tone1 {\n  --tone: var(--violet);\n}\n.project {\n  align-items: flex-start;\n  flex-direction: column;\n  gap: 10px;\n  background: linear-gradient(\n    100deg,\n    var(--face) 40%,\n    color-mix(in srgb, var(--tone) 7%, var(--face))\n  );\n}\n.project:before {\n  content: "";\n  position: absolute;\n  inset: 0 0 0 44%;\n  background: radial-gradient(var(--tone) 0.85px, transparent 1px) 0 0 / 13px\n    13px;\n  opacity: 0.23;\n  mask-image: linear-gradient(90deg, transparent, black);\n}\n.drawing {\n  width: 37%;\n  height: 88%;\n  position: absolute;\n  right: 2.5%;\n  top: 6%;\n  color: var(--tone);\n}\n.symbol {\n  color: var(--tone);\n  display: flex;\n}\n.symbol svg {\n  width: 21px;\n  height: 21px;\n}\n.words {\n  display: grid;\n  gap: 2px;\n}\n.words b {\n  font-size: 17px;\n  font-weight: 560;\n  letter-spacing: -0.025em;\n}\n.reading .words b {\n  font-size: 15px;\n}\n.reading .symbol {\n  background: color-mix(in srgb, var(--tone) 10%, transparent);\n  padding: 10px;\n  border-radius: 10px;\n}\n.reading > svg {\n  margin-left: auto;\n  color: var(--soft);\n}\n.card:hover {\n  border-color: var(--tone);\n  color: var(--fg);\n}\n@container (max-width:990px) {\n  .drawing {\n    width: 32%;\n  }\n  .card {\n    padding: 16px;\n  }\n  .words b {\n    font-size: 15px;\n  }\n}\n@container (max-width:685px) {\n  .cols {\n    grid-template-columns: 1fr;\n    gap: 10px;\n  }\n  .card {\n    padding: 14px 16px;\n  }\n  .drawing {\n    width: 38%;\n  }\n}\nh2 small {\n  margin-left: auto;\n  white-space: nowrap;\n}\n.suggestion {\n  display: flex;\n  gap: 14px;\n  align-items: center;\n  margin-top: 22px;\n  width: 100%;\n  background: linear-gradient(\n    90deg,\n    color-mix(in srgb, var(--violet) 10%, var(--bg)),\n    transparent\n  );\n  padding: 13px 16px;\n  border-radius: 10px;\n  color: var(--violet);\n}\n.suggestion span {\n  display: grid;\n  gap: 2px;\n}\n.suggestion b {\n  font-size: 15px;\n  font-weight: 550;\n  color: var(--fg);\n}\n.suggestion svg:last-child {\n  margin-left: auto;\n}\n.suggestion:hover b {\n  color: var(--violet);\n}\n.suggestion svg:first-child {\n  width: 21px;\n  height: 21px;\n}\n.project .words {\n  gap: 3px;\n}\n.progress {\n  width: 118px;\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  margin-top: 3px;\n  font-size: 12px;\n  color: var(--tone);\n  font-variant-numeric: tabular-nums;\n}\n.progress i {\n  flex: 1;\n  height: 3px;\n  background: color-mix(in srgb, var(--tone) 17%, transparent);\n  border-radius: 9px;\n  overflow: hidden;\n}\n.progress i:before {\n  content: "";\n  display: block;\n  width: var(--amount);\n  height: 100%;\n  background: var(--tone);\n}\n.project {\n  gap: 6px;\n  padding-block: 14px;\n}\n.reading {\n  padding-block: 14px;\n}\n.atlas {\n  --muted: #282025;\n}\n.atlas.light {\n  --muted: #f2e5e7;\n}\naside {\n  height: 100%;\n  overflow: auto;\n  padding-inline: clamp(10px, 5cqw, 22px);\n  scrollbar-gutter: stable both-edges;\n}\naside section {\n  max-width: 360px;\n  margin-inline: auto;\n}\n.legend {\n  flex-wrap: wrap;\n}\naside h2 {\n  font-size: 16px;\n  display: flex;\n  gap: 9px;\n  align-items: center;\n  letter-spacing: -0.015em;\n  margin: 0 0 14px;\n}\naside h2 svg {\n  color: var(--soft);\n}\naside section {\n  padding: 20px 0 24px;\n}\naside section + section {\n  border-top: 1px solid var(--line);\n}\n#shape,\naside h2 button {\n  margin-left: auto;\n  color: var(--soft);\n  display: flex;\n  padding: 5px;\n}\n#shape:hover,\naside button:hover {\n  color: var(--red);\n}\n#shape {\n  float: right;\n}\nlabel {\n  font-size: 14px;\n  gap: 12px;\n  min-height: 48px;\n}\ninput {\n  display: grid;\n  place-items: center;\n  width: 19px;\n  height: 19px;\n  border-radius: 50%;\n  border: 1.6px solid var(--soft);\n}\ninput:checked:after {\n  content: "";\n  width: 8px;\n  height: 4px;\n  border: solid var(--bg);\n  border-width: 0 0 2px 2px;\n  transform: translateY(-1px) rotate(-45deg);\n}\n.square input {\n  border-radius: 5px;\n}\nlabel:hover input {\n  border-color: var(--red);\n  box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 10%, transparent);\n}\n.suggestion {\n  margin-top: 18px;\n  padding: 12px;\n  gap: 10px;\n}\n.suggestion b {\n  font-size: 14px;\n}\n.suggestion small {\n  font-size: 12.5px;\n}\n.cols {\n  gap: 13px;\n}\n.card {\n  padding: 16px;\n  gap: 10px;\n}\n.words b {\n  font-size: 15px;\n}\n.drawing {\n  width: 35%;\n  right: 1%;\n}\n.reading .symbol {\n  padding: 7px;\n}\n.reading .words b {\n  font-size: 14px;\n}\n.card small {\n  font-size: 12px;\n}\n.project {\n  gap: 8px;\n}\nnav {\n  padding: 18px 15px;\n}\nnav strong {\n  margin-bottom: 22px;\n}\nnav small {\n  margin: 22px 12px 8px;\n}\n#calendar {\n  border-top: 1px solid var(--line);\n  margin-top: 32px;\n  padding: 20px 1px;\n}\n.month {\n  display: flex;\n  align-items: center;\n  font-size: 13px;\n  font-weight: 550;\n  color: var(--fg);\n  padding: 0 3px 10px;\n}\n.month span {\n  margin-right: auto;\n  text-transform: capitalize;\n}\n.month button {\n  width: auto;\n  padding: 4px;\n  color: var(--soft);\n}\n.month button:hover {\n  color: var(--red);\n}\n.dates {\n  display: grid;\n  grid-template-columns: repeat(7, 1fr);\n  gap: 3px 0;\n  text-align: center;\n  align-items: center;\n  font-size: 12px;\n}\n.dates button {\n  padding: 0;\n  justify-content: center;\n  aspect-ratio: 1;\n  position: relative;\n  border-radius: 50%;\n  font-variant-numeric: tabular-nums;\n}\n.dates button:hover {\n  background: var(--line);\n}\n.dates .current {\n  box-shadow: inset 0 0 0 1px var(--red);\n}\n.dates .picked {\n  background: var(--red);\n  color: var(--nav);\n  font-weight: 650;\n}\n.dates span {\n  padding-bottom: 7px;\n  font-size: 11px;\n}\n.heat {\n  display: grid;\n  grid-template-rows: repeat(7, 1fr);\n  grid-auto-flow: column;\n  grid-template-columns: repeat(17, 1fr);\n  gap: 4px;\n}\n.heat button,\n.legend i {\n  background: color-mix(in srgb, var(--red) var(--intensity), var(--muted));\n  aspect-ratio: 1;\n  border-radius: 2.5px;\n  display: block;\n}\n.heat button:is(:focus-visible, :hover),\n.heat .chosen {\n  outline: 1px solid var(--red);\n  outline-offset: 1px;\n}\n.heat button:disabled {\n  visibility: hidden;\n}\n.legend {\n  display: flex;\n  gap: 4px;\n  align-items: center;\n  font-size: 11px;\n  color: var(--soft);\n  margin: 10px 0 0;\n}\n.legend i {\n  width: 9px;\n}\n.legend span {\n  margin-right: auto;\n}\n#detail {\n  display: block;\n  font-size: 12px;\n  color: var(--soft);\n  margin-bottom: 10px;\n  min-height: 19px;\n}\n#save {\n  font-size: 11px;\n}\n.zen aside section + section {\n  display: none;\n}\n.zen aside {\n  display: grid;\n  align-content: safe center;\n}\n.zen aside section {\n  width: 100%;\n}\n@container (max-width:940px) {\n  .drawing {\n    width: 28%;\n    top: -15%;\n  }\n  .reading > svg {\n    display: none;\n  }\n  .card {\n    padding: 12px;\n  }\n  .reading .symbol {\n    padding: 4px;\n  }\n}\n@container (max-width:800px) {\n  .cols {\n    display: grid;\n  }\n  .drawing {\n    width: 34%;\n    top: 6%;\n  }\n}\n@container (max-width:585px) {\n  .cols {\n    grid-template-columns: 1fr;\n  }\n  .reading > svg {\n    display: block;\n  }\n  .card {\n    padding: 14px 17px;\n  }\n  .presets button {\n    padding-inline: 4px;\n  }\n  .reading .symbol {\n    padding: 7px;\n  }\n}\n\n.overview {\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n  border-radius: 15px;\n  height: clamp(160px, 14cqw, 216px);\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  padding: 0 5%;\n  color: #fff;\n}\n\n.overview:after {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  z-index: -1;\n}\n.overview:after {\n  content: "";\n  background: linear-gradient(90deg, #060b16bb, #0b17254d 36%, transparent 65%);\n}\n.overview h1 {\n  font-size: 38px;\n  line-height: 1.2;\n  margin: 0;\n  color: inherit;\n}\n.overview p {\n  font-size: 15px;\n  margin: 6px 0 0;\n  color: #fff6ed;\n}\n@container (max-width:660px) {\n  .overview {\n    height: 144px;\n  }\n  .overview h1 {\n    font-size: 29px;\n  }\n  .overview p {\n    font-size: 13px;\n  }\n  .overview:after {\n    background: linear-gradient(90deg, #101e32db, transparent 76%);\n  }\n}\n.progress i {\n  height: 10px;\n  border-radius: 0;\n  mask-image: repeating-linear-gradient(\n    90deg,\n    black 0 2px,\n    transparent 2px 4px\n  );\n}\n.progress i:before {\n  border-radius: 0;\n}\n.overview canvas {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  object-position: 56% center;\n  z-index: -1;\n}\n#week {\n  display: flex;\n  align-items: center;\n  gap: 4%;\n  margin-top: 24px;\n  padding: 14px 3%;\n  background: radial-gradient(circle, var(--line) 0.7px, transparent 1px) right\n    top/12px 12px;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n}\n.stats {\n  font-size: 14px;\n  color: var(--soft);\n  white-space: nowrap;\n}\n.stats strong {\n  display: block;\n  color: var(--fg);\n  font-size: 26px;\n  font-weight: 550;\n  letter-spacing: -0.035em;\n}\n.stats output {\n  font-size: 13px;\n  color: var(--gold);\n}\n.towers {\n  flex: 1;\n  display: grid;\n  grid-template-columns: repeat(7, 1fr);\n}\n.towers button {\n  display: grid;\n  justify-items: center;\n  align-content: end;\n  font-size: 13px;\n  color: var(--red);\n  gap: 6px;\n}\n.towers button span {\n  color: var(--soft);\n}\n.towers button[aria-pressed="true"],\n.towers button[aria-pressed="true"] span {\n  color: var(--gold);\n}\n.towers button:hover {\n  color: var(--red);\n}\n.towers svg {\n  width: min(76%, 44px);\n  height: auto;\n  overflow: visible;\n}\n@container (max-width:680px) {\n  #week {\n    order: -1;\n    display: block;\n    padding: 14px;\n  }\n  .stats {\n    display: grid;\n    grid-template-columns: 1fr auto;\n    align-items: center;\n  }\n  .stats strong {\n    font-size: 21px;\n  }\n  .stats output {\n    grid-row: 2;\n    grid-column: 1/3;\n  }\n  .towers {\n    margin-top: 5px;\n  }\n  .towers button {\n    font-size: 12px;\n  }\n}\n.sr {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n}\n\n.overview {\n  flex-direction: row;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 6px;\n}\n#local {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: white;\n  text-shadow: 0 1px 5px #06102299;\n}\n#local svg {\n  display: block;\n  width: clamp(130px, 10cqw, 154px);\n  flex: none;\n}\n.overview .readout {\n  display: block;\n  font-weight: 500;\n  font-size: 34px;\n  letter-spacing: -0.035em;\n  font-variant-numeric: tabular-nums;\n  color: white;\n}\n.overview .date {\n  display: block;\n  margin-top: 2px;\n  color: #edf2f7;\n}\n\n.overview p {\n  font-size: 14px;\n  color: #eef0f6;\n  margin-top: 4px;\n}\n.dial {\n  position: relative;\n  width: 148px;\n  aspect-ratio: 1;\n  display: grid;\n  place-content: center;\n  margin: 0 auto 16px;\n  text-align: center;\n}\n.dial svg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  color: var(--line);\n}\n#arc {\n  color: color-mix(in srgb, var(--soft) 74%, var(--line));\n}\n.dial.running #arc {\n  color: var(--red);\n}\n#clock {\n  font-variant-numeric: tabular-nums;\n  font-size: 31px;\n  letter-spacing: -0.04em;\n  line-height: 1.3;\n  font-weight: 450;\n}\n#phase {\n  font-size: 12px;\n  color: var(--soft);\n  margin-top: 3px;\n}\n.timer-actions,\n.presets {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 6px;\n}\n.presets button {\n  color: var(--soft);\n  font-size: 12px;\n  padding: 4px 9px;\n  border-radius: 6px;\n}\n.presets button[aria-pressed="true"] {\n  color: var(--fg);\n  background: var(--line);\n}\n.timer-actions {\n  margin-top: 13px;\n  gap: 8px;\n}\n.timer-actions button {\n  color: var(--soft);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 8px;\n}\n.timer-actions #play {\n  background: var(--face);\n  border: 1px solid var(--line);\n  color: var(--fg);\n  font-size: 13px;\n  gap: 8px;\n  width: 112px;\n  border-radius: 9px;\n}\n#play svg {\n  color: var(--red);\n}\n#play:hover,\n.presets button:hover {\n  background: var(--line);\n  color: var(--fg);\n}\n.zen .dial {\n  width: min(68cqw, 260px);\n  margin: 20px auto 28px;\n}\n.zen #clock {\n  font-size: clamp(38px, 10cqw, 53px);\n}\n.zen #phase {\n  font-size: 15px;\n}\n@container (max-width:660px) {\n  #local svg {\n    width: clamp(90px, 26cqw, 116px);\n  }\n  #local {\n    gap: 4px;\n  }\n  .overview .readout {\n    font-size: 26px;\n  }\n  .overview p {\n    font-size: 12px;\n  }\n}\n@container (max-width:240px) {\n  .presets {\n    gap: 0;\n  }\n  .presets button {\n    padding: 4px 2px;\n  }\n  .heat {\n    gap: 2px;\n  }\n  .legend span {\n    width: 100%;\n  }\n  nav {\n    padding-inline: 6px;\n  }\n  .zen #clock {\n    font-size: 28px;\n  }\n}\nmain {\n  --edge: max(clamp(12px, 3cqw, 32px), (100% - 900px) / 2);\n}\nmain header {\n  padding-inline: var(--edge);\n}\n.atlas {\n  --ice: #77afff;\n  --peach: #ff9e65;\n}\n.atlas.light {\n  --ice: #2463ad;\n  --peach: #b85012;\n}\n#focusCube {\n  stroke-linejoin: round;\n}\n.zen #focusCube {\n  width: 52px;\n  height: 52px;\n}\nnav button.active {\n  background: color-mix(in srgb, var(--red) 12%, var(--nav));\n}\n#arc {\n  color: color-mix(in srgb, var(--red) 68%, var(--line));\n}\n.heat .chosen {\n  outline-color: var(--fg);\n}\n.towers button {\n  color: color-mix(in srgb, var(--red) 72%, var(--soft));\n}\n.towers button[aria-pressed="true"],\n.towers button[aria-pressed="true"] span,\n.stats output {\n  color: var(--red);\n}\n.towers button[aria-pressed="true"] svg path:last-child {\n  fill-opacity: 0.86;\n}\n.towers button:hover {\n  color: var(--fg);\n}\n#calendar {\n  margin-top: 20px;\n  padding: 16px 0;\n}\n.dates button {\n  padding-bottom: 4px;\n}\n.dots {\n  display: flex;\n  gap: 2px;\n  position: absolute;\n  bottom: 2px;\n}\n.dots i,\n.keys i {\n  display: inline-block;\n  border-radius: 50%;\n  width: 4px;\n  height: 4px;\n  background: var(--event);\n}\n.due {\n  --event: var(--red);\n}\n.exam {\n  --event: var(--gold);\n}\n.note-dot {\n  --event: var(--sea);\n}\n.picked .dots i {\n  box-shadow: 0 0 0 1px var(--nav);\n}\n.keys {\n  font-size: 10px;\n  display: flex;\n  justify-content: space-between;\n  padding: 10px 4px 0;\n}\n.keys i {\n  width: 6px;\n  height: 6px;\n  margin-right: 4px;\n}\n#appointment {\n  font-size: 13px;\n  color: var(--event);\n  margin: 6px 0;\n}\n#recent {\n  border-top: 1px solid var(--line);\n  padding: 16px 2px;\n}\n#recent h2,\n#logbook h2 {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 13px;\n  letter-spacing: 0;\n  color: var(--fg);\n  margin: 0 0 8px;\n  font-weight: 570;\n}\n#recent h2 button {\n  color: var(--red);\n  width: auto;\n  padding: 5px 0;\n  font-size: 11px;\n}\n.event {\n  width: 100%;\n  display: grid;\n  grid-template-columns: 16px minmax(0, 1fr) auto;\n  align-items: center;\n  gap: 1px 7px;\n  padding: 9px 2px;\n  border-radius: 6px;\n}\n.event svg {\n  width: 15px;\n  height: 15px;\n  color: var(--event);\n}\n.event b {\n  font-weight: 510;\n  font-size: 11.5px;\n  color: var(--fg);\n}\n.event time {\n  font-size: 10px;\n}\n.event span {\n  grid-column: 2/-1;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  font-size: 11px;\n  color: var(--soft);\n}\n.event:hover {\n  background: var(--face);\n}\n#logbook {\n  max-height: 85vh;\n  width: min(92cqw, 470px);\n  padding: 20px;\n  border: 1px solid var(--line);\n  border-radius: 14px;\n  background: var(--bg);\n  color: var(--fg);\n}\n#logbook::backdrop {\n  background: #0009;\n}\n#logbook h2 {\n  font-size: 18px;\n}\n#logbook h2 button {\n  padding: 5px;\n}\n#logbook .entries {\n  max-height: 60vh;\n  overflow: auto;\n}\n#logbook .event {\n  padding: 12px 5px;\n  border-top: 1px solid var(--line);\n}\n#logbook .event b {\n  font-size: 13px;\n}\n#logbook .event span {\n  font-size: 12px;\n  white-space: normal;\n}\n#logbook p {\n  font-size: 12px;\n  color: var(--soft);\n  margin-top: 8px;\n}\n.atlas {\n  height: 100%;\n  position: relative;\n  overflow: hidden;\n  text-align: left;\n  user-select: text;\n}\nmain {\n  height: 100%;\n  overflow: auto;\n  scrollbar-gutter: stable both-edges;\n}\nnav {\n  overscroll-behavior: contain;\n}\nnav button,\n.words b,\n.words small {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.words {\n  min-width: 0;\n}\n.project .words {\n  max-width: 68%;\n}\nlabel span,\n.suggestion span,\n.entry-title {\n  overflow-wrap: anywhere;\n}\nbutton:disabled {\n  opacity: 0.55;\n  cursor: default;\n}\n.quiet {\n  color: var(--soft);\n  font-size: 13px;\n}\n#quick {\n  display: flex;\n  gap: 8px;\n  margin-top: 10px;\n}\n#quick input {\n  display: block;\n  width: 100%;\n  height: 36px;\n  min-width: 0;\n  border-radius: 7px;\n  padding: 6px 10px;\n  background: var(--face);\n  border: 1px solid var(--line);\n  font: inherit;\n  font-size: 13px;\n  color: var(--fg);\n}\n.actions {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin: 8px 0;\n  gap: 6px;\n}\n.action {\n  font-size: 13px;\n  padding: 6px 10px;\n  border-radius: 7px;\n  background: var(--face);\n  color: var(--fg);\n  border: 1px solid var(--line);\n}\n.action:hover {\n  border-color: var(--red);\n}\n#appointments button {\n  color: var(--event);\n  display: block;\n  font-size: 13px;\n  overflow-wrap: anywhere;\n  padding: 6px 0;\n}\n#tasks {\n  max-height: 280px;\n  overflow: auto;\n}\n#tasks label {\n  padding: 6px 0;\n}\n#recentList:empty:after {\n  content: "A\xFAn no hay actividad.";\n  font-size: 12px;\n}\n.atlas button {\n  touch-action: manipulation;\n}\n#logbook {\n  color-scheme: dark;\n}\n.atlas.light #logbook {\n  color-scheme: light;\n}\n#logbook input {\n  width: auto;\n}\n#tree details button {\n  display: block;\n  padding-left: 28px;\n}\n#tree details button:hover {\n  background: var(--face);\n}\n#tree details {\n  max-height: 245px;\n  overflow: auto;\n}\n#quick input {\n  flex: 1 1 0;\n  cursor: text;\n}\n#quick button {\n  flex: none;\n}\n#openDay {\n  font-size: 13px;\n  color: var(--soft);\n}\n#openDay:hover {\n  color: var(--red);\n}\n#openDay[hidden] {\n  display: none;\n}\n.atlas {\n  scrollbar-width: thin;\n  scrollbar-color: var(--line) transparent;\n}\n.atlas * {\n  scrollbar-width: thin;\n  scrollbar-color: var(--line) transparent;\n}\n@container (max-width:460px) {\n  .actions {\n    flex-wrap: wrap;\n  }\n  .overview p {\n    max-width: 160px;\n  }\n  #local {\n    gap: 0;\n  }\n  #local svg {\n    width: 86px;\n  }\n}\n#quick[hidden],\n#startDay[hidden] {\n  display: none;\n}\n#startDay {\n  margin-top: 10px;\n}\n.collection {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.collection button {\n  font-size: 13px;\n  letter-spacing: 0;\n  display: flex;\n  align-items: center;\n  gap: 5px;\n  color: var(--soft);\n  font-weight: 450;\n  white-space: nowrap;\n}\n.collection button:hover {\n  color: var(--red);\n}\n.collection svg {\n  width: 15px;\n  height: 15px;\n}\n';
 
 // src/icons.json
 var icons_default = {
@@ -630,45 +630,48 @@ function card(note, i) {
  <span class="words"><b>${esc(note.name)}</b><small>${esc(note.path.split("/").at(-2))}</small>${project ? taskProgress(note) : ""}</span>
  ${project ? "" : icons_default.ArrowUpRight}</button>`;
 }
-function shell() {
-  return `<div class="atlas">
+function shell(panel) {
+  if (panel === "navigation")
+    return `
  <nav id="tree"><strong>${mark}Ponki Atlas</strong><button class="active" data-action="home">${icons_default.House}Inicio</button>
  <small>Second Brain</small><div id="groups"></div><section id="calendar"></section>
  <section id="recent"><h2>Actividad reciente<button data-action="history">Ver todo</button></h2><div id="recentList"></div></section></nav>
- <div class="shade" data-action="panel"></div>
- <main><header><button data-action="panel" aria-label="Alternar explorador">${icons_default.PanelLeft}</button><button data-action="home">Second Brain</button>\u203A Inicio<button id="mode" data-action="theme" aria-label="Alternar tema del panel"></button></header>
- <article><div class="layout"><div class="desk">
+ <dialog id="logbook"><h2>Historial de actividad<button aria-label="Cerrar" data-action="close">${icons_default.X}</button></h2><div class="entries"></div></dialog>`;
+  if (panel === "home")
+    return ` <main><header><button data-action="panel" aria-label="Abrir Navegaci\xF3n">${icons_default.PanelLeft}</button><button data-action="home">Second Brain</button>\u203A Inicio<button data-action="focus" aria-label="Abrir Focus y diario">${icons_default.Timer}</button><button id="mode" data-action="theme" aria-label="Alternar tema del panel"></button></header>
+ <article>
  <div class="overview"><canvas id="valley" aria-hidden="true" width="1800" height="530"></canvas><div id="local">
  ${timeCycles()}<div><h1><span class="sr">Inicio \xB7 Hora local </span><time class="readout"></time></h1><p class="date"></p></div></div></div>
  <section><h2>Hoy <small id="count"></small><button id="shape" aria-label="Cambiar forma de casillas" data-action="shape"></button></h2>
  <div id="tasks"></div><button class="action" id="startDay" data-action="startDay">Abrir diario de hoy</button><form id="quick"><input type="text" aria-label="Nueva tarea" placeholder="A\xF1adir al diario de hoy" required><button class="action">A\xF1adir</button></form></section>
  <div id="next"></div><div id="week"></div>
  <h2 class="collection">Proyectos activos<button data-base="projects">Abrir base ${icons_default.ArrowUpRight}</button></h2><div class="cols" id="projects"></div>
- <h2 class="collection">Seguir leyendo<button data-base="resources">Abrir base ${icons_default.ArrowUpRight}</button></h2><div class="cols" id="reading"></div></div>
- <aside>${timerUI()}
+ <h2 class="collection">Seguir leyendo<button data-base="resources">Abrir base ${icons_default.ArrowUpRight}</button></h2><div class="cols" id="reading"></div>
+ </article></main>`;
+  return `<aside>${timerUI()}
  <section><h2>${icons_default.CalendarDays}Actividad</h2><span id="detail"></span>
  <div class="heat" role="group" aria-label="Minutos de enfoque de las \xFAltimas 17 semanas"></div><div class="legend"></div></section>
  <section id="journal"><h2>${icons_default.NotebookPen}Nota diaria<button data-action="today">Hoy</button></h2>
  <small id="noteDate"></small><div id="appointments"></div>
  <div class="actions"><button class="action" id="openDay" data-action="openDay">Abrir nota</button></div>
  <p id="journalHint" class="quiet"></p>
- </section></aside></div></article></main>
- <dialog id="logbook"><h2>Historial de actividad<button aria-label="Cerrar" data-action="close">${icons_default.X}</button></h2><div class="entries"></div></dialog></div>`;
+ </section></aside>`;
 }
-function mount(host, plugin) {
+function mount(host, plugin, panel) {
+  const home = panel === "home", nav = panel === "navigation", focus = panel === "focus";
   const shadow = host.attachShadow({ mode: "open" });
-  shadow.innerHTML = "<style>" + dashboard_default + "</style>" + shell();
+  shadow.innerHTML = "<style>" + dashboard_default + '</style><div class="atlas">' + shell(panel) + "</div>";
   const q = (s) => shadow.querySelector(s);
   const root = q(".atlas"), win = host.ownerDocument.defaultView;
   const state = plugin.state;
-  let today = shift(/* @__PURE__ */ new Date(), 0), chosen = today, month = new Date(today.getFullYear(), today.getMonth(), 1);
+  let today = shift(/* @__PURE__ */ new Date(), 0), chosen = plugin.selectedDay ? dayFromKey(plugin.selectedDay) : today, month = new Date(chosen.getFullYear(), chosen.getMonth(), 1);
   let notes = [], timeline = [], tasks = [], activeDay = 6;
   const events = /* @__PURE__ */ new Map(), daily = /* @__PURE__ */ new Map();
   const amount = (d) => state.totals[dayKey(d)] || 0;
   const describe = (d) => shortDate(d) + " \xB7 " + amount(d) + " min de enfoque";
   function theme(light) {
     root.classList.toggle("light", light);
-    q("#mode").innerHTML = light ? icons_default.Moon : icons_default.Sun;
+    if (home) q("#mode").innerHTML = light ? icons_default.Moon : icons_default.Sun;
   }
   function shape() {
     root.classList.toggle("square", state.square);
@@ -708,9 +711,6 @@ function mount(host, plugin) {
     q("#openDay").hidden = !exists && (!isToday || !native);
     q("#openDay").textContent = exists ? "Abrir nota" : "Crear con Notas diarias";
     q("#journalHint").textContent = exists ? "" : !native ? "Activa Notas diarias para crear el diario." : isToday ? "Obsidian aplicar\xE1 tu plantilla si tienes una." : "No hay nota para esta fecha.";
-    const hasToday = daily.has(dayKey(today));
-    q("#quick").hidden = !hasToday;
-    q("#startDay").hidden = hasToday || !native;
     q("#detail").textContent = describe(chosen);
   }
   function week() {
@@ -731,17 +731,15 @@ function mount(host, plugin) {
     }).join("");
     q(".legend").innerHTML = `<span>${shortDate(start)} \u2013 ${shortDate(today)}</span>Menos ${[0, 25, 50, 75, 100].map((n) => `<i style="--intensity:${n}%"></i>`).join("")} M\xE1s`;
   }
-  function closeNav() {
-    if (host.clientWidth <= 1080) root.classList.add("hide");
-  }
-  function pick(d) {
-    chosen = d;
-    month = new Date(d.getFullYear(), d.getMonth(), 1);
-    calendar();
-    journal2();
-    activity();
-    closeNav();
-    q("#journal").scrollIntoView({ block: "nearest" });
+  function select(key, reveal) {
+    chosen = dayFromKey(key);
+    month = new Date(chosen.getFullYear(), chosen.getMonth(), 1);
+    if (nav) calendar();
+    if (focus) {
+      journal2();
+      activity();
+      if (reveal) q("#journal").scrollIntoView({ block: "nearest" });
+    }
   }
   function feed(full = false) {
     const box = q(full ? ".entries" : "#recentList");
@@ -758,9 +756,8 @@ function mount(host, plugin) {
       row.querySelector("time").textContent = full ? shortDate(d) + " \xB7 " + d.toTimeString().slice(0, 5) : age < 1 ? "Ahora" : age < 60 ? age + " min" : age < 1440 ? Math.floor(age / 60) + " h" : shortDate(d);
       row.onclick = () => {
         if (full) q("dialog").close();
-        closeNav();
         if (item.path) plugin.show(item.path).catch(fail);
-        else q("#play").focus();
+        else plugin.open("focus").catch(fail);
       };
       box.append(row);
     }
@@ -770,16 +767,18 @@ function mount(host, plugin) {
   function update(records, enabled) {
     native = enabled;
     notes = records.map((r, index) => ({ ...r, index }));
-    const expanded = new Set(
-      Array.from(
-        shadow.querySelectorAll("details[open]"),
-        (el) => el.dataset.folder
-      )
-    );
-    q("#groups").innerHTML = Object.entries(groups).map(([key, [title, icon]]) => {
-      const files = notes.filter((n) => n.category === key);
-      return `<details data-folder="${key}" ${expanded.has(key) ? "open" : ""}><summary>${icons_default[icon]}${title}${icons_default.ChevronRight}</summary>${files.map((n) => `<button data-open="${n.index}" title="${esc(n.path)}">${esc(n.name)}</button>`).join("") || "<small>Sin notas</small>"}</details>`;
-    }).join("");
+    if (nav) {
+      const expanded = new Set(
+        Array.from(
+          shadow.querySelectorAll("details[open]"),
+          (el) => el.dataset.folder
+        )
+      );
+      q("#groups").innerHTML = Object.entries(groups).map(([key, [title, icon]]) => {
+        const files = notes.filter((n) => n.category === key);
+        return `<details data-folder="${key}" ${expanded.has(key) ? "open" : ""}><summary>${icons_default[icon]}${title}${icons_default.ChevronRight}</summary>${files.map((n) => `<button data-open="${n.index}" title="${esc(n.path)}">${esc(n.name)}</button>`).join("") || "<small>Sin notas</small>"}</details>`;
+      }).join("");
+    }
     const now = dayKey(today);
     const completed = new Set(
       state.history.filter((e) => e.kind === "done" && dayKey(new Date(e.at)) === now).map((e) => e.path + "#" + e.line)
@@ -805,6 +804,19 @@ function mount(host, plugin) {
         if (showToday(t, n.day, now, completed)) tasks.push(t);
       }
     }
+    if (focus) {
+      journal2();
+      activity();
+      return;
+    }
+    if (nav) {
+      calendar();
+      renderTimeline();
+      return;
+    }
+    const hasToday = daily.has(now);
+    q("#quick").hidden = !hasToday;
+    q("#startDay").hidden = hasToday || !native;
     tasks.sort((a, b) => (a.date || now).localeCompare(b.date || now));
     q("#count").textContent = tasks.length ? tasks.filter((t) => t.done).length + " de " + tasks.length : "";
     q("#tasks").innerHTML = tasks.map(
@@ -822,6 +834,9 @@ function mount(host, plugin) {
     const upcoming = [...events].filter(([day]) => day >= now).sort(([a], [b]) => a.localeCompare(b))[0];
     const suggestion = upcoming?.[1][0] || reading[0];
     q("#next").innerHTML = suggestion ? `<button class="suggestion" data-open="${suggestion.index}">${icons_default.Lightbulb}<span><b>${esc(suggestion.text || suggestion.name)}</b><small>${upcoming ? "Pr\xF3xima fecha \xB7 " + pretty(dayFromKey(upcoming[0])) : "Retoma esta lectura"}</small></span>${icons_default.ArrowUpRight}</button>` : "";
+    week();
+  }
+  function renderTimeline() {
     const lastEvent = /* @__PURE__ */ new Map();
     for (const e of state.history)
       if (e.path && !lastEvent.has(e.path)) lastEvent.set(e.path, e.at);
@@ -835,10 +850,6 @@ function mount(host, plugin) {
         kind: n.category === "projects" ? "project" : "note"
       }))
     ].sort((a, b) => b.at - a.at);
-    calendar();
-    journal2();
-    week();
-    activity();
     feed();
   }
   function fail(error) {
@@ -848,22 +859,23 @@ function mount(host, plugin) {
   function zoom() {
     const enabled = root.classList.toggle("zen");
     q("#expand").innerHTML = enabled ? icons_default.Minimize2 : icons_default.Maximize2;
-    q("main").scrollTop = 0;
+    q("aside").scrollTop = 0;
   }
-  q("#quick").onsubmit = async (e) => {
-    e.preventDefault();
-    const control = q("#quick input");
-    if (!control.value.trim() || control.disabled) return;
-    control.disabled = true;
-    try {
-      await plugin.addTask(control.value);
-      control.value = "";
-    } catch (error) {
-      fail(error);
-    } finally {
-      control.disabled = false;
-    }
-  };
+  if (home)
+    q("#quick").onsubmit = async (e) => {
+      e.preventDefault();
+      const control = q("#quick input");
+      if (!control.value.trim() || control.disabled) return;
+      control.disabled = true;
+      try {
+        await plugin.addTask(control.value);
+        control.value = "";
+      } catch (error) {
+        fail(error);
+      } finally {
+        control.disabled = false;
+      }
+    };
   root.onchange = async (e) => {
     const input = e.target;
     if (input.dataset.task === void 0) return;
@@ -882,7 +894,6 @@ function mount(host, plugin) {
     if (!el) return;
     const d = el.dataset;
     if (d.open !== void 0) {
-      closeNav();
       plugin.show(notes[d.open].path).catch(fail);
       return;
     }
@@ -890,7 +901,7 @@ function mount(host, plugin) {
       plugin.openBase(d.base).catch(fail);
       return;
     }
-    if (d.day) return pick(dayFromKey(d.day));
+    if (d.day) return plugin.selectDay(d.day, nav).catch(fail);
     if (d.step) {
       month.setMonth(month.getMonth() + Number(d.step));
       calendar();
@@ -898,18 +909,21 @@ function mount(host, plugin) {
     }
     switch (d.action) {
       case "panel":
-        root.classList.toggle("hide");
+        plugin.open("navigation").catch(fail);
+        break;
+      case "focus":
+        plugin.open("focus").catch(fail);
         break;
       case "home":
-        closeNav();
-        q("main").scrollTop = 0;
+        if (home) q("main").scrollTop = 0;
+        else plugin.open().catch(fail);
         break;
       case "theme":
         theme(!root.classList.contains("light"));
         break;
       case "shape":
         state.square = !state.square;
-        shape();
+        if (home) shape();
         plugin.save();
         break;
       case "history":
@@ -936,7 +950,7 @@ function mount(host, plugin) {
         plugin.timer("play");
         break;
       case "today":
-        pick(today);
+        plugin.selectDay(dayKey(today), false).catch(fail);
         break;
       case "openDay":
       case "startDay":
@@ -944,51 +958,42 @@ function mount(host, plugin) {
         break;
     }
   };
-  root.onkeydown = (e) => {
-    if (e.key === "Escape" && !q("dialog").open) {
-      if (root.classList.contains("zen")) zoom();
-      else closeNav();
-    }
-  };
-  const heat = q(".heat");
-  heat.onmouseover = heat.onfocusin = (e) => {
-    if (e.target.dataset.day)
-      q("#detail").textContent = describe(dayFromKey(e.target.dataset.day));
-  };
-  heat.onmouseleave = heat.onfocusout = () => q("#detail").textContent = describe(chosen);
-  let compact;
-  const observer = new win.ResizeObserver(() => {
-    const small = host.clientWidth <= 1080;
-    if (small !== compact) root.classList.toggle("hide", small);
-    compact = small;
-  });
-  observer.observe(host);
+  if (focus) {
+    root.onkeydown = (e) => {
+      if (e.key === "Escape" && root.classList.contains("zen")) zoom();
+    };
+    const heat = q(".heat");
+    heat.onmouseover = heat.onfocusin = (e) => {
+      if (e.target.dataset.day)
+        q("#detail").textContent = describe(dayFromKey(e.target.dataset.day));
+    };
+    heat.onmouseleave = heat.onfocusout = () => q("#detail").textContent = describe(chosen);
+  }
   function pulse() {
-    refreshTimer();
-    if (!host.clientWidth || root.classList.contains("zen")) return;
-    localClock(q(".overview"));
+    if (focus) refreshTimer();
+    if (home && host.clientWidth) localClock(q(".overview"));
     const now = shift(/* @__PURE__ */ new Date(), 0);
     if (dayKey(now) !== dayKey(today)) {
       const follow = dayKey(chosen) === dayKey(today);
       today = now;
-      if (follow) pick(today);
+      if (follow) plugin.selectDay(dayKey(today), false).catch(fail);
       plugin.refresh();
     }
   }
-  shape();
+  if (home) shape();
   pulse();
-  const timer = win.setInterval(pulse, 100);
-  const recent = win.setInterval(() => {
+  const timer = win.setInterval(pulse, home ? 100 : focus ? 500 : 3e4);
+  const recent = nav && win.setInterval(() => {
     if (!q("#recentList").contains(shadow.activeElement)) feed();
   }, 6e4);
   return {
     theme,
     update,
+    select,
     tick: refreshTimer,
     dispose() {
-      observer.disconnect();
       win.clearInterval(timer);
-      win.clearInterval(recent);
+      if (recent) win.clearInterval(recent);
       host.remove();
     }
   };
@@ -1125,8 +1130,28 @@ function core(app) {
   };
 }
 
+// src/panels.ts
+var panels = {
+  home: { type: "ponki-atlas", title: "Ponki Atlas", icon: "orbit" },
+  navigation: {
+    type: "ponki-atlas-navigation",
+    title: "Navegaci\xF3n",
+    icon: "calendar-days"
+  },
+  focus: { type: "ponki-atlas-focus", title: "Focus y diario", icon: "timer" }
+};
+async function revealPanel(ws, panel) {
+  const { type } = panels[panel];
+  let leaf = ws.getLeavesOfType(type)[0];
+  if (!leaf) {
+    const side = panel === "navigation" ? ws.getLeftLeaf(false) : panel === "focus" ? ws.getRightLeaf(false) : null;
+    leaf = side ?? ws.getLeaf("tab");
+    await leaf.setViewState({ type, active: true });
+  }
+  await ws.revealLeaf(leaf);
+}
+
 // src/main.ts
-var TYPE = "ponki-atlas";
 var message = (e) => new import_obsidian3.Notice(
   e instanceof Error ? e.message : "No se pudo completar la operaci\xF3n."
 );
@@ -1136,16 +1161,42 @@ var Atlas = class extends import_obsidian3.Plugin {
     __publicField(this, "state", defaults());
     __publicField(this, "saving", Promise.resolve());
     __publicField(this, "refreshId", 0);
+    __publicField(this, "selectedDay");
+    __publicField(this, "version", 0);
+    __publicField(this, "cache", /* @__PURE__ */ new Map());
   }
   async onload() {
     const data = await this.loadData();
     this.state = readState(data);
-    this.registerView(TYPE, (leaf) => new Home(leaf, this));
-    this.addRibbonIcon("orbit", "Abrir Ponki Atlas", () => this.open());
+    for (const panel of Object.keys(panels)) {
+      const config = panels[panel];
+      class PanelView extends AtlasView {
+        get panel() {
+          return panel;
+        }
+      }
+      this.registerView(config.type, (leaf) => new PanelView(leaf, this));
+      if (panel !== "home")
+        this.addCommand({
+          id: "open-" + panel,
+          name: "Abrir " + config.title,
+          callback: () => this.open(panel).catch(message)
+        });
+    }
+    this.addCommand({
+      id: "layout",
+      name: "Mostrar los tres paneles",
+      callback: () => this.layout().catch(message)
+    });
+    this.addRibbonIcon(
+      "orbit",
+      "Abrir Ponki Atlas",
+      () => this.open().catch(message)
+    );
     this.addCommand({
       id: "home",
       name: "Abrir Inicio",
-      callback: () => this.open()
+      callback: () => this.open().catch(message)
     });
     this.addCommand({
       id: "setup",
@@ -1188,7 +1239,7 @@ var Atlas = class extends import_obsidian3.Plugin {
     );
     this.registerEvent(
       this.app.workspace.on("active-leaf-change", (leaf) => {
-        if (leaf?.view instanceof Home) this.refresh();
+        if (leaf?.view instanceof AtlasView) this.refresh();
       })
     );
     this.registerEvent(
@@ -1200,16 +1251,20 @@ var Atlas = class extends import_obsidian3.Plugin {
     this.register(() => window.clearTimeout(this.refreshId));
   }
   views() {
-    return this.app.workspace.getLeavesOfType(TYPE).map((l) => l.view).filter((v) => v instanceof Home);
+    return Object.values(panels).flatMap(({ type }) => this.app.workspace.getLeavesOfType(type)).map((l) => l.view).filter((v) => v instanceof AtlasView);
   }
-  async open() {
-    const ws = this.app.workspace;
-    let leaf = ws.getLeavesOfType(TYPE)[0];
-    if (!leaf) {
-      leaf = ws.getLeaf("tab");
-      await leaf.setViewState({ type: TYPE, active: true });
-    }
-    await ws.revealLeaf(leaf);
+  async selectDay(key, reveal) {
+    this.selectedDay = key;
+    if (reveal) await this.open("focus");
+    this.views().forEach((v) => v.ui?.select(key, reveal));
+  }
+  async layout() {
+    await this.open("navigation");
+    await this.open("focus");
+    await this.open();
+  }
+  async open(panel = "home") {
+    await revealPanel(this.app.workspace, panel);
   }
   journal() {
     return core(this.app).journal(this.state.daily);
@@ -1284,10 +1339,7 @@ var Atlas = class extends import_obsidian3.Plugin {
   }
   refresh() {
     window.clearTimeout(this.refreshId);
-    this.refreshId = window.setTimeout(
-      () => this.views().forEach((v) => v.reload()),
-      200
-    );
+    this.refreshId = window.setTimeout(() => this.reload(), 200);
   }
   async openDay(key) {
     const daily = this.journal();
@@ -1340,42 +1392,6 @@ var Atlas = class extends import_obsidian3.Plugin {
     await this.app.workspace.getLeaf("tab").openFile(file);
     this.log({ at: Date.now(), kind: "read", path });
   }
-};
-var Home = class extends import_obsidian3.ItemView {
-  constructor(leaf, atlas) {
-    super(leaf);
-    __publicField(this, "atlas", atlas);
-    __publicField(this, "ui");
-    __publicField(this, "version", 0);
-    __publicField(this, "cache", /* @__PURE__ */ new Map());
-  }
-  getViewType() {
-    return TYPE;
-  }
-  getDisplayText() {
-    return "Ponki Atlas";
-  }
-  getIcon() {
-    return "orbit";
-  }
-  theme() {
-    this.ui?.theme(
-      this.contentEl.ownerDocument.body.classList.contains("theme-light")
-    );
-  }
-  async onOpen() {
-    const host = this.contentEl.createDiv({ cls: "ponki-atlas-host" });
-    this.ui = mount(host, this.atlas);
-    this.theme();
-    this.reload();
-  }
-  async onClose() {
-    this.version++;
-    this.ui?.dispose();
-    this.ui = void 0;
-    this.cache.clear();
-    this.contentEl.empty();
-  }
   async note(file, category, day) {
     const path = file.path, modified = file.stat.mtime;
     const metadata = this.app.metadataCache.getFileCache(file);
@@ -1409,12 +1425,16 @@ var Home = class extends import_obsidian3.ItemView {
   }
   async reload() {
     const version = ++this.version;
+    if (!this.views().length) {
+      this.cache.clear();
+      return;
+    }
     const records = [];
     const visible = /* @__PURE__ */ new Set();
     try {
       let daily;
       try {
-        daily = this.atlas.journal();
+        daily = this.journal();
       } catch (e) {
         message(e);
       }
@@ -1431,14 +1451,47 @@ var Home = class extends import_obsidian3.ItemView {
       }
       for (const f of this.cache.keys())
         if (!visible.has(f)) this.cache.delete(f);
-      if (this.version === version)
-        this.ui?.update(
-          records.sort((a, b) => b.modified - a.modified),
-          daily?.enabled ?? false
-        );
+      if (this.version === version) {
+        records.sort((a, b) => b.modified - a.modified);
+        for (const v of this.views())
+          v.ui?.update(records, daily?.enabled ?? false);
+      }
     } catch (e) {
       if (version === this.version) message(e);
     }
+  }
+};
+var AtlasView = class extends import_obsidian3.ItemView {
+  constructor(leaf, atlas) {
+    super(leaf);
+    __publicField(this, "atlas", atlas);
+    __publicField(this, "ui");
+  }
+  getViewType() {
+    return panels[this.panel].type;
+  }
+  getDisplayText() {
+    return panels[this.panel].title;
+  }
+  getIcon() {
+    return panels[this.panel].icon;
+  }
+  theme() {
+    this.ui?.theme(
+      this.contentEl.ownerDocument.body.classList.contains("theme-light")
+    );
+  }
+  async onOpen() {
+    const host = this.contentEl.createDiv({ cls: "ponki-atlas-host" });
+    this.ui = mount(host, this.atlas, this.panel);
+    this.theme();
+    this.atlas.refresh();
+  }
+  async onClose() {
+    this.ui?.dispose();
+    this.ui = void 0;
+    this.atlas.refresh();
+    this.contentEl.empty();
   }
 };
 var Preferences = class extends import_obsidian3.PluginSettingTab {

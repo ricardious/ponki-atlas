@@ -25,7 +25,7 @@ import { mount } from "./view.js";
 
 import { core } from "./core.ts";
 import { ensureBase, prepareLibrary, type Collection } from "./native.ts";
-const TYPE = "ponki-atlas";
+import { panels, revealPanel, type Panel } from "./panels.ts";
 const message = (e: unknown) =>
   new Notice(
     e instanceof Error ? e.message : "No se pudo completar la operación.",
@@ -48,12 +48,34 @@ class Atlas extends Plugin {
   async onload() {
     const data = await this.loadData();
     this.state = readState(data);
-    this.registerView(TYPE, (leaf) => new Home(leaf, this));
-    this.addRibbonIcon("orbit", "Abrir Ponki Atlas", () => this.open());
+    for (const panel of Object.keys(panels) as Panel[]) {
+      const config = panels[panel];
+      // ItemView asks for its type before subclass fields are initialized.
+      class PanelView extends AtlasView {
+        get panel() {
+          return panel;
+        }
+      }
+      this.registerView(config.type, (leaf) => new PanelView(leaf, this));
+      if (panel !== "home")
+        this.addCommand({
+          id: "open-" + panel,
+          name: "Abrir " + config.title,
+          callback: () => this.open(panel).catch(message),
+        });
+    }
+    this.addCommand({
+      id: "layout",
+      name: "Mostrar los tres paneles",
+      callback: () => this.layout().catch(message),
+    });
+    this.addRibbonIcon("orbit", "Abrir Ponki Atlas", () =>
+      this.open().catch(message),
+    );
     this.addCommand({
       id: "home",
       name: "Abrir Inicio",
-      callback: () => this.open(),
+      callback: () => this.open().catch(message),
     });
     this.addCommand({
       id: "setup",
@@ -96,7 +118,7 @@ class Atlas extends Plugin {
     );
     this.registerEvent(
       this.app.workspace.on("active-leaf-change", (leaf) => {
-        if (leaf?.view instanceof Home) this.refresh();
+        if (leaf?.view instanceof AtlasView) this.refresh();
       }),
     );
     this.registerEvent(
@@ -107,19 +129,24 @@ class Atlas extends Plugin {
     this.register(() => window.clearTimeout(this.refreshId));
   }
   views() {
-    return this.app.workspace
-      .getLeavesOfType(TYPE)
+    return Object.values(panels)
+      .flatMap(({ type }) => this.app.workspace.getLeavesOfType(type))
       .map((l) => l.view)
-      .filter((v) => v instanceof Home);
+      .filter((v) => v instanceof AtlasView);
   }
-  async open() {
-    const ws = this.app.workspace;
-    let leaf = ws.getLeavesOfType(TYPE)[0];
-    if (!leaf) {
-      leaf = ws.getLeaf("tab");
-      await leaf.setViewState({ type: TYPE, active: true });
-    }
-    await ws.revealLeaf(leaf);
+  selectedDay?: string;
+  async selectDay(key: string, reveal: boolean) {
+    this.selectedDay = key;
+    if (reveal) await this.open("focus");
+    this.views().forEach((v) => v.ui?.select(key, reveal));
+  }
+  async layout() {
+    await this.open("navigation");
+    await this.open("focus");
+    await this.open();
+  }
+  async open(panel: Panel = "home") {
+    await revealPanel(this.app.workspace, panel);
   }
   journal() {
     return core(this.app).journal(this.state.daily);
@@ -197,10 +224,7 @@ class Atlas extends Plugin {
   }
   refresh() {
     window.clearTimeout(this.refreshId);
-    this.refreshId = window.setTimeout(
-      () => this.views().forEach((v) => v.reload()),
-      200,
-    );
+    this.refreshId = window.setTimeout(() => this.reload(), 200);
   }
   async openDay(key: string) {
     const daily = this.journal();
@@ -257,44 +281,8 @@ class Atlas extends Plugin {
     await this.app.workspace.getLeaf("tab").openFile(file);
     this.log({ at: Date.now(), kind: "read", path });
   }
-}
-class Home extends ItemView {
-  ui?: ReturnType<typeof mount>;
   private version = 0;
   private cache = new Map<TFile, { metadata: unknown; record: RecordNote }>();
-  constructor(
-    leaf: WorkspaceLeaf,
-    private atlas: Atlas,
-  ) {
-    super(leaf);
-  }
-  getViewType() {
-    return TYPE;
-  }
-  getDisplayText() {
-    return "Ponki Atlas";
-  }
-  getIcon() {
-    return "orbit";
-  }
-  theme() {
-    this.ui?.theme(
-      this.contentEl.ownerDocument.body.classList.contains("theme-light"),
-    );
-  }
-  async onOpen() {
-    const host = this.contentEl.createDiv({ cls: "ponki-atlas-host" });
-    this.ui = mount(host, this.atlas);
-    this.theme();
-    this.reload();
-  }
-  async onClose() {
-    this.version++;
-    this.ui?.dispose();
-    this.ui = undefined;
-    this.cache.clear();
-    this.contentEl.empty();
-  }
   private async note(file: TFile, category: string, day: string) {
     const path = file.path,
       modified = file.stat.mtime;
@@ -336,13 +324,17 @@ class Home extends ItemView {
   }
   async reload() {
     const version = ++this.version;
+    if (!this.views().length) {
+      this.cache.clear();
+      return;
+    }
     const records: RecordNote[] = [];
 
     const visible = new Set<TFile>();
     try {
       let daily;
       try {
-        daily = this.atlas.journal();
+        daily = this.journal();
       } catch (e) {
         message(e);
       }
@@ -365,14 +357,50 @@ class Home extends ItemView {
       }
       for (const f of this.cache.keys())
         if (!visible.has(f)) this.cache.delete(f);
-      if (this.version === version)
-        this.ui?.update(
-          records.sort((a, b) => b.modified - a.modified),
-          daily?.enabled ?? false,
-        );
+      if (this.version === version) {
+        records.sort((a, b) => b.modified - a.modified);
+        for (const v of this.views())
+          v.ui?.update(records, daily?.enabled ?? false);
+      }
     } catch (e) {
       if (version === this.version) message(e);
     }
+  }
+}
+abstract class AtlasView extends ItemView {
+  abstract get panel(): Panel;
+  ui?: ReturnType<typeof mount>;
+  constructor(
+    leaf: WorkspaceLeaf,
+    private atlas: Atlas,
+  ) {
+    super(leaf);
+  }
+  getViewType() {
+    return panels[this.panel].type;
+  }
+  getDisplayText() {
+    return panels[this.panel].title;
+  }
+  getIcon() {
+    return panels[this.panel].icon;
+  }
+  theme() {
+    this.ui?.theme(
+      this.contentEl.ownerDocument.body.classList.contains("theme-light"),
+    );
+  }
+  async onOpen() {
+    const host = this.contentEl.createDiv({ cls: "ponki-atlas-host" });
+    this.ui = mount(host, this.atlas, this.panel);
+    this.theme();
+    this.atlas.refresh();
+  }
+  async onClose() {
+    this.ui?.dispose();
+    this.ui = undefined;
+    this.atlas.refresh();
+    this.contentEl.empty();
   }
 }
 class Preferences extends PluginSettingTab {

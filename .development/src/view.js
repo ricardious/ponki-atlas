@@ -55,41 +55,47 @@ function card(note, i) {
  <span class="words"><b>${esc(note.name)}</b><small>${esc(note.path.split("/").at(-2))}</small>${project ? taskProgress(note) : ""}</span>
  ${project ? "" : icons.ArrowUpRight}</button>`;
 }
-function shell() {
-  return `<div class="atlas">
+function shell(panel) {
+  if (panel === "navigation")
+    return `
  <nav id="tree"><strong>${mark}Ponki Atlas</strong><button class="active" data-action="home">${icons.House}Inicio</button>
  <small>Second Brain</small><div id="groups"></div><section id="calendar"></section>
  <section id="recent"><h2>Actividad reciente<button data-action="history">Ver todo</button></h2><div id="recentList"></div></section></nav>
- <div class="shade" data-action="panel"></div>
- <main><header><button data-action="panel" aria-label="Alternar explorador">${icons.PanelLeft}</button><button data-action="home">Second Brain</button>› Inicio<button id="mode" data-action="theme" aria-label="Alternar tema del panel"></button></header>
- <article><div class="layout"><div class="desk">
+ <dialog id="logbook"><h2>Historial de actividad<button aria-label="Cerrar" data-action="close">${icons.X}</button></h2><div class="entries"></div></dialog>`;
+  if (panel === "home")
+    return ` <main><header><button data-action="panel" aria-label="Abrir Navegación">${icons.PanelLeft}</button><button data-action="home">Second Brain</button>› Inicio<button data-action="focus" aria-label="Abrir Focus y diario">${icons.Timer}</button><button id="mode" data-action="theme" aria-label="Alternar tema del panel"></button></header>
+ <article>
  <div class="overview"><canvas id="valley" aria-hidden="true" width="1800" height="530"></canvas><div id="local">
  ${timeCycles()}<div><h1><span class="sr">Inicio · Hora local </span><time class="readout"></time></h1><p class="date"></p></div></div></div>
  <section><h2>Hoy <small id="count"></small><button id="shape" aria-label="Cambiar forma de casillas" data-action="shape"></button></h2>
  <div id="tasks"></div><button class="action" id="startDay" data-action="startDay">Abrir diario de hoy</button><form id="quick"><input type="text" aria-label="Nueva tarea" placeholder="Añadir al diario de hoy" required><button class="action">Añadir</button></form></section>
  <div id="next"></div><div id="week"></div>
  <h2 class="collection">Proyectos activos<button data-base="projects">Abrir base ${icons.ArrowUpRight}</button></h2><div class="cols" id="projects"></div>
- <h2 class="collection">Seguir leyendo<button data-base="resources">Abrir base ${icons.ArrowUpRight}</button></h2><div class="cols" id="reading"></div></div>
- <aside>${timerUI()}
+ <h2 class="collection">Seguir leyendo<button data-base="resources">Abrir base ${icons.ArrowUpRight}</button></h2><div class="cols" id="reading"></div>
+ </article></main>`;
+  return `<aside>${timerUI()}
  <section><h2>${icons.CalendarDays}Actividad</h2><span id="detail"></span>
  <div class="heat" role="group" aria-label="Minutos de enfoque de las últimas 17 semanas"></div><div class="legend"></div></section>
  <section id="journal"><h2>${icons.NotebookPen}Nota diaria<button data-action="today">Hoy</button></h2>
  <small id="noteDate"></small><div id="appointments"></div>
  <div class="actions"><button class="action" id="openDay" data-action="openDay">Abrir nota</button></div>
  <p id="journalHint" class="quiet"></p>
- </section></aside></div></article></main>
- <dialog id="logbook"><h2>Historial de actividad<button aria-label="Cerrar" data-action="close">${icons.X}</button></h2><div class="entries"></div></dialog></div>`;
+ </section></aside>`;
 }
-export function mount(host, plugin) {
+export function mount(host, plugin, panel) {
+  const home = panel === "home",
+    nav = panel === "navigation",
+    focus = panel === "focus";
   const shadow = host.attachShadow({ mode: "open" });
-  shadow.innerHTML = "<style>" + style + "</style>" + shell();
+  shadow.innerHTML =
+    "<style>" + style + '</style><div class="atlas">' + shell(panel) + "</div>";
   const q = (s) => shadow.querySelector(s);
   const root = q(".atlas"),
     win = host.ownerDocument.defaultView;
   const state = plugin.state;
   let today = shift(new Date(), 0),
-    chosen = today,
-    month = new Date(today.getFullYear(), today.getMonth(), 1);
+    chosen = plugin.selectedDay ? dayFromKey(plugin.selectedDay) : today,
+    month = new Date(chosen.getFullYear(), chosen.getMonth(), 1);
   let notes = [],
     timeline = [],
     tasks = [],
@@ -100,7 +106,7 @@ export function mount(host, plugin) {
   const describe = (d) => shortDate(d) + " · " + amount(d) + " min de enfoque";
   function theme(light) {
     root.classList.toggle("light", light);
-    q("#mode").innerHTML = light ? icons.Moon : icons.Sun;
+    if (home) q("#mode").innerHTML = light ? icons.Moon : icons.Sun;
   }
   function shape() {
     root.classList.toggle("square", state.square);
@@ -156,9 +162,6 @@ export function mount(host, plugin) {
         : isToday
           ? "Obsidian aplicará tu plantilla si tienes una."
           : "No hay nota para esta fecha.";
-    const hasToday = daily.has(dayKey(today));
-    q("#quick").hidden = !hasToday;
-    q("#startDay").hidden = hasToday || !native;
     q("#detail").textContent = describe(chosen);
   }
   function week() {
@@ -181,18 +184,15 @@ export function mount(host, plugin) {
     q(".legend").innerHTML =
       `<span>${shortDate(start)} – ${shortDate(today)}</span>Menos ${[0, 25, 50, 75, 100].map((n) => `<i style="--intensity:${n}%"></i>`).join("")} Más`;
   }
-  function closeNav() {
-    if (host.clientWidth <= 1080) root.classList.add("hide");
-  }
-  function pick(d) {
-    chosen = d;
-    month = new Date(d.getFullYear(), d.getMonth(), 1);
-
-    calendar();
-    journal();
-    activity();
-    closeNav();
-    q("#journal").scrollIntoView({ block: "nearest" });
+  function select(key, reveal) {
+    chosen = dayFromKey(key);
+    month = new Date(chosen.getFullYear(), chosen.getMonth(), 1);
+    if (nav) calendar();
+    if (focus) {
+      journal();
+      activity();
+      if (reveal) q("#journal").scrollIntoView({ block: "nearest" });
+    }
   }
   function feed(full = false) {
     const box = q(full ? ".entries" : "#recentList");
@@ -220,9 +220,9 @@ export function mount(host, plugin) {
               : shortDate(d);
       row.onclick = () => {
         if (full) q("dialog").close();
-        closeNav();
+
         if (item.path) plugin.show(item.path).catch(fail);
-        else q("#play").focus();
+        else plugin.open("focus").catch(fail);
       };
       box.append(row);
     }
@@ -232,18 +232,20 @@ export function mount(host, plugin) {
   function update(records, enabled) {
     native = enabled;
     notes = records.map((r, index) => ({ ...r, index }));
-    const expanded = new Set(
-      Array.from(
-        shadow.querySelectorAll("details[open]"),
-        (el) => el.dataset.folder,
-      ),
-    );
-    q("#groups").innerHTML = Object.entries(groups)
-      .map(([key, [title, icon]]) => {
-        const files = notes.filter((n) => n.category === key);
-        return `<details data-folder="${key}" ${expanded.has(key) ? "open" : ""}><summary>${icons[icon]}${title}${icons.ChevronRight}</summary>${files.map((n) => `<button data-open="${n.index}" title="${esc(n.path)}">${esc(n.name)}</button>`).join("") || "<small>Sin notas</small>"}</details>`;
-      })
-      .join("");
+    if (nav) {
+      const expanded = new Set(
+        Array.from(
+          shadow.querySelectorAll("details[open]"),
+          (el) => el.dataset.folder,
+        ),
+      );
+      q("#groups").innerHTML = Object.entries(groups)
+        .map(([key, [title, icon]]) => {
+          const files = notes.filter((n) => n.category === key);
+          return `<details data-folder="${key}" ${expanded.has(key) ? "open" : ""}><summary>${icons[icon]}${title}${icons.ChevronRight}</summary>${files.map((n) => `<button data-open="${n.index}" title="${esc(n.path)}">${esc(n.name)}</button>`).join("") || "<small>Sin notas</small>"}</details>`;
+        })
+        .join("");
+    }
     const now = dayKey(today);
     const completed = new Set(
       state.history
@@ -271,6 +273,19 @@ export function mount(host, plugin) {
         if (showToday(t, n.day, now, completed)) tasks.push(t);
       }
     }
+    if (focus) {
+      journal();
+      activity();
+      return;
+    }
+    if (nav) {
+      calendar();
+      renderTimeline();
+      return;
+    }
+    const hasToday = daily.has(now);
+    q("#quick").hidden = !hasToday;
+    q("#startDay").hidden = hasToday || !native;
     tasks.sort((a, b) => (a.date || now).localeCompare(b.date || now));
     q("#count").textContent = tasks.length
       ? tasks.filter((t) => t.done).length + " de " + tasks.length
@@ -305,6 +320,9 @@ export function mount(host, plugin) {
     q("#next").innerHTML = suggestion
       ? `<button class="suggestion" data-open="${suggestion.index}">${icons.Lightbulb}<span><b>${esc(suggestion.text || suggestion.name)}</b><small>${upcoming ? "Próxima fecha · " + pretty(dayFromKey(upcoming[0])) : "Retoma esta lectura"}</small></span>${icons.ArrowUpRight}</button>`
       : "";
+    week();
+  }
+  function renderTimeline() {
     const lastEvent = new Map();
     for (const e of state.history)
       if (e.path && !lastEvent.has(e.path)) lastEvent.set(e.path, e.at);
@@ -322,10 +340,7 @@ export function mount(host, plugin) {
           kind: n.category === "projects" ? "project" : "note",
         })),
     ].sort((a, b) => b.at - a.at);
-    calendar();
-    journal();
-    week();
-    activity();
+
     feed();
   }
   function fail(error) {
@@ -335,22 +350,23 @@ export function mount(host, plugin) {
   function zoom() {
     const enabled = root.classList.toggle("zen");
     q("#expand").innerHTML = enabled ? icons.Minimize2 : icons.Maximize2;
-    q("main").scrollTop = 0;
+    q("aside").scrollTop = 0;
   }
-  q("#quick").onsubmit = async (e) => {
-    e.preventDefault();
-    const control = q("#quick input");
-    if (!control.value.trim() || control.disabled) return;
-    control.disabled = true;
-    try {
-      await plugin.addTask(control.value);
-      control.value = "";
-    } catch (error) {
-      fail(error);
-    } finally {
-      control.disabled = false;
-    }
-  };
+  if (home)
+    q("#quick").onsubmit = async (e) => {
+      e.preventDefault();
+      const control = q("#quick input");
+      if (!control.value.trim() || control.disabled) return;
+      control.disabled = true;
+      try {
+        await plugin.addTask(control.value);
+        control.value = "";
+      } catch (error) {
+        fail(error);
+      } finally {
+        control.disabled = false;
+      }
+    };
   root.onchange = async (e) => {
     const input = e.target;
     if (input.dataset.task === undefined) return;
@@ -369,7 +385,6 @@ export function mount(host, plugin) {
     if (!el) return;
     const d = el.dataset;
     if (d.open !== undefined) {
-      closeNav();
       plugin.show(notes[d.open].path).catch(fail);
       return;
     }
@@ -377,7 +392,7 @@ export function mount(host, plugin) {
       plugin.openBase(d.base).catch(fail);
       return;
     }
-    if (d.day) return pick(dayFromKey(d.day));
+    if (d.day) return plugin.selectDay(d.day, nav).catch(fail);
     if (d.step) {
       month.setMonth(month.getMonth() + Number(d.step));
       calendar();
@@ -385,18 +400,21 @@ export function mount(host, plugin) {
     }
     switch (d.action) {
       case "panel":
-        root.classList.toggle("hide");
+        plugin.open("navigation").catch(fail);
+        break;
+      case "focus":
+        plugin.open("focus").catch(fail);
         break;
       case "home":
-        closeNav();
-        q("main").scrollTop = 0;
+        if (home) q("main").scrollTop = 0;
+        else plugin.open().catch(fail);
         break;
       case "theme":
         theme(!root.classList.contains("light"));
         break;
       case "shape":
         state.square = !state.square;
-        shape();
+        if (home) shape();
         plugin.save();
         break;
       case "history":
@@ -423,7 +441,7 @@ export function mount(host, plugin) {
         plugin.timer("play");
         break;
       case "today":
-        pick(today);
+        plugin.selectDay(dayKey(today), false).catch(fail);
         break;
       case "openDay":
       case "startDay":
@@ -433,52 +451,45 @@ export function mount(host, plugin) {
         break;
     }
   };
-  root.onkeydown = (e) => {
-    if (e.key === "Escape" && !q("dialog").open) {
-      if (root.classList.contains("zen")) zoom();
-      else closeNav();
-    }
-  };
-  const heat = q(".heat");
-  heat.onmouseover = heat.onfocusin = (e) => {
-    if (e.target.dataset.day)
-      q("#detail").textContent = describe(dayFromKey(e.target.dataset.day));
-  };
-  heat.onmouseleave = heat.onfocusout = () =>
-    (q("#detail").textContent = describe(chosen));
-  let compact;
-  const observer = new win.ResizeObserver(() => {
-    const small = host.clientWidth <= 1080;
-    if (small !== compact) root.classList.toggle("hide", small);
-    compact = small;
-  });
-  observer.observe(host);
+  if (focus) {
+    root.onkeydown = (e) => {
+      if (e.key === "Escape" && root.classList.contains("zen")) zoom();
+    };
+    const heat = q(".heat");
+    heat.onmouseover = heat.onfocusin = (e) => {
+      if (e.target.dataset.day)
+        q("#detail").textContent = describe(dayFromKey(e.target.dataset.day));
+    };
+    heat.onmouseleave = heat.onfocusout = () =>
+      (q("#detail").textContent = describe(chosen));
+  }
   function pulse() {
-    refreshTimer();
-    if (!host.clientWidth || root.classList.contains("zen")) return;
-    localClock(q(".overview"));
+    if (focus) refreshTimer();
+    if (home && host.clientWidth) localClock(q(".overview"));
     const now = shift(new Date(), 0);
     if (dayKey(now) !== dayKey(today)) {
       const follow = dayKey(chosen) === dayKey(today);
       today = now;
-      if (follow) pick(today);
+      if (follow) plugin.selectDay(dayKey(today), false).catch(fail);
       plugin.refresh();
     }
   }
-  shape();
+  if (home) shape();
   pulse();
-  const timer = win.setInterval(pulse, 100);
-  const recent = win.setInterval(() => {
-    if (!q("#recentList").contains(shadow.activeElement)) feed();
-  }, 60000);
+  const timer = win.setInterval(pulse, home ? 100 : focus ? 500 : 30000);
+  const recent =
+    nav &&
+    win.setInterval(() => {
+      if (!q("#recentList").contains(shadow.activeElement)) feed();
+    }, 60000);
   return {
     theme,
     update,
+    select,
     tick: refreshTimer,
     dispose() {
-      observer.disconnect();
       win.clearInterval(timer);
-      win.clearInterval(recent);
+      if (recent) win.clearInterval(recent);
       host.remove();
     },
   };
